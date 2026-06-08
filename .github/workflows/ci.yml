@@ -1,0 +1,51 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: lint & smoke-test python
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ruff
+      - name: ruff check
+        run: ruff check src/
+      - name: ruff format --check
+        run: ruff format --check src/
+      - name: scripts at least parse and --help works
+        run: |
+          python3 src/mirror.py --help
+          python3 src/rollback.py --help
+      - name: rollback list/switch smoke test
+        run: |
+          set -eu
+          T=$(mktemp -d)
+          mkdir -p "$T/snapshots/20260101-000000" "$T/snapshots/20260102-000000"
+          ln -s "$T/snapshots/20260101-000000" "$T/current"
+          python3 src/rollback.py --root "$T"
+          python3 src/rollback.py --root "$T" -y 20260102-000000
+          python3 src/rollback.py --root "$T" | grep -q '\* 20260102-000000'
+
+  ansible:
+    name: lint ansible playbook
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ansible ansible-lint
+      - name: yaml syntax check
+        run: ansible-playbook --syntax-check deploy/native/ansible/playbook.yml
+      - name: ansible-lint
+        run: ansible-lint deploy/native/ansible/playbook.yml

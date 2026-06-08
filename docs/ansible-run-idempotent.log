@@ -1,0 +1,43 @@
+
+PLAY [Deploy ubuntu-mirror-snapshots] ******************************************
+
+TASK [Gathering Facts] *********************************************************
+[WARNING]: Host '192.168.64.4' is using the discovered Python interpreter at '/usr/bin/python3.12', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.21/reference_appendices/interpreter_discovery.html for more information.
+ok: [192.168.64.4]
+
+TASK [Install runtime dependencies] ********************************************
+ok: [192.168.64.4]
+
+TASK [Ensure mirror root exists] ***********************************************
+ok: [192.168.64.4]
+
+TASK [Copy mirror.py] **********************************************************
+ok: [192.168.64.4]
+
+TASK [Copy rollback.py] ********************************************************
+ok: [192.168.64.4]
+
+TASK [Render mirror env file] **************************************************
+ok: [192.168.64.4]
+
+TASK [Install systemd service unit] ********************************************
+ok: [192.168.64.4]
+
+TASK [Install systemd timer unit] **********************************************
+ok: [192.168.64.4]
+
+TASK [Install nginx site] ******************************************************
+ok: [192.168.64.4]
+
+TASK [Enable nginx site] *******************************************************
+ok: [192.168.64.4]
+
+TASK [Disable default nginx site] **********************************************
+ok: [192.168.64.4]
+
+TASK [Enable and start the mirror timer] ***************************************
+ok: [192.168.64.4]
+
+PLAY RECAP *********************************************************************
+192.168.64.4               : ok=12   changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

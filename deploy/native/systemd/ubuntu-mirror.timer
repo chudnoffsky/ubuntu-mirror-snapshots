@@ -1,0 +1,14 @@
+[Unit]
+Description=Run the Ubuntu mirror sync every 6 hours
+Requires=ubuntu-mirror.service
+
+[Timer]
+# First run 5 minutes after boot, then every 6 hours.
+OnBootSec=5min
+OnUnitActiveSec=6h
+# If the machine was off when a run was due, catch up on startup.
+Persistent=true
+RandomizedDelaySec=10min
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,24 @@
+[Unit]
+Description=Ubuntu APT mirror sync (versioned snapshots)
+Documentation=https://github.com/YOUR-USERNAME/ubuntu-mirror-snapshots
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=-/etc/ubuntu-mirror.env
+ExecStart=/usr/local/bin/mirror.py
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+
+# Hardening — the script needs network and write access to MIRROR_ROOT
+# but nothing else.
+ProtectSystem=strict
+ReadWritePaths=/srv/ubuntu-mirror
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

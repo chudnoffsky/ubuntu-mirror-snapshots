@@ -1,0 +1,949 @@
+ansible-playbook [core 2.21.0]
+  config file = None
+  configured module search path = ['/Users/chudnovsky/.ansible/plugins/modules', '/usr/share/ansible/plugins/modules']
+  ansible python module location = /opt/homebrew/Cellar/ansible/14.0.0/libexec/lib/python3.14/site-packages/ansible
+  ansible collection location = /Users/chudnovsky/.ansible/collections:/usr/share/ansible/collections
+  executable location = /opt/homebrew/bin/ansible-playbook
+  python version = 3.14.5 (main, May 10 2026, 10:21:34) [Clang 17.0.0 (clang-1700.6.4.2)] (/opt/homebrew/Cellar/ansible/14.0.0/libexec/bin/python)
+  jinja version = 3.1.6
+  pyyaml version = 6.0.3 (with libyaml v0.2.5)
+No config file found; using defaults
+host_list declined parsing /Users/chudnovsky/Documents/ubuntu-mirror-snapshots/deploy/native/ansible/inventory.ini as it did not pass its verify_file() method
+script declined parsing /Users/chudnovsky/Documents/ubuntu-mirror-snapshots/deploy/native/ansible/inventory.ini as it did not pass its verify_file() method
+auto declined parsing /Users/chudnovsky/Documents/ubuntu-mirror-snapshots/deploy/native/ansible/inventory.ini as it did not pass its verify_file() method
+yaml declined parsing /Users/chudnovsky/Documents/ubuntu-mirror-snapshots/deploy/native/ansible/inventory.ini as it did not pass its verify_file() method
+Parsed /Users/chudnovsky/Documents/ubuntu-mirror-snapshots/deploy/native/ansible/inventory.ini inventory source with ini plugin
+Skipping callback 'minimal', as we already have a stdout callback.
+Skipping callback 'oneline', as we already have a stdout callback.
+
+PLAYBOOK: playbook.yml *********************************************************
+1 plays in playbook.yml
+
+PLAY [Deploy ubuntu-mirror-snapshots] ******************************************
+
+TASK [Gathering Facts] *********************************************************
+task path: /Users/chudnovsky/Documents/ubuntu-mirror-snapshots/deploy/native/ansible/playbook.yml:9
+[WARNING]: Host '192.168.64.4' is using the discovered Python interpreter at '/usr/bin/python3.12', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.21/reference_appendices/interpreter_discovery.html for more information.
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'echo ~ubuntu'"'"''
+<192.168.64.4> (0, b'/home/ubuntu\n', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'( umask 77 && mkdir -p "` echo /home/ubuntu/.ansible/tmp `"&& mkdir "` echo /home/ubuntu/.ansible/tmp/ansible-tmp-1780960543.329622-46899-135717010803597 `" && echo ansible-tmp-1780960543.329622-46899-135717010803597="` echo /home/ubuntu/.ansible/tmp/ansible-tmp-1780960543.329622-46899-135717010803597 `" )'"'"''
+<192.168.64.4> (0, b'ansible-tmp-1780960543.329622-46899-135717010803597=/home/ubuntu/.ansible/tmp/ansible-tmp-1780960543.329622-46899-135717010803597\n', b'')
+<192.168.64.4> Attempting python interpreter discovery.
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'echo FOUND; command -v '"'"'"'"'"'"'"'"'python3.14'"'"'"'"'"'"'"'"'; command -v '"'"'"'"'"'"'"'"'python3.13'"'"'"'"'"'"'"'"'; command -v '"'"'"'"'"'"'"'"'python3.12'"'"'"'"'"'"'"'"'; command -v '"'"'"'"'"'"'"'"'python3.11'"'"'"'"'"'"'"'"'; command -v '"'"'"'"'"'"'"'"'python3.10'"'"'"'"'"'"'"'"'; command -v '"'"'"'"'"'"'"'"'python3.9'"'"'"'"'"'"'"'"'; command -v '"'"'"'"'"'"'"'"'/usr/bin/python3'"'"'"'"'"'"'"'"'; command -v '"'"'"'"'"'"'"'"'python3'"'"'"'"'"'"'"'"'; echo ENDFOUND'"'"''
+<192.168.64.4> (0, b'FOUND\n/usr/bin/python3.12\n/usr/bin/python3\n/usr/bin/python3\nENDFOUND\n', b'')
+Using module file /opt/homebrew/Cellar/ansible/14.0.0/libexec/lib/python3.14/site-packages/ansible/modules/setup.py
+<192.168.64.4> PUT /Users/chudnovsky/.ansible/tmp/ansible-local-468962isu7ean/tmpd77lo27m TO /home/ubuntu/.ansible/tmp/ansible-tmp-1780960543.329622-46899-135717010803597/AnsiballZ_setup.py
+<192.168.64.4> SSH: EXEC sftp -b - -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 '[192.168.64.4]'
+<192.168.64.4> (0, b'sftp> put /Users/chudnovsky/.ansible/tmp/ansible-local-468962isu7ean/tmpd77lo27m /home/ubuntu/.ansible/tmp/ansible-tmp-1780960543.329622-46899-135717010803597/AnsiballZ_setup.py\n', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'chmod u+rwx /home/ubuntu/.ansible/tmp/ansible-tmp-1780960543.329622-46899-135717010803597/ /home/ubuntu/.ansible/tmp/ansible-tmp-1780960543.329622-46899-135717010803597/AnsiballZ_setup.py'"'"''
+<192.168.64.4> (0, b'', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 -tt 192.168.64.4 '/bin/sh -c '"'"'sudo -H -S -n  -u root /bin/sh -c '"'"'"'"'"'"'"'"'echo BECOME-SUCCESS-abqfgiuxanrtcjsaquprdtkgcrricwtq ; /usr/bin/python3.12 /home/ubuntu/.ansible/tmp/ansible-tmp-1780960543.329622-46899-135717010803597/AnsiballZ_setup.py'"'"'"'"'"'"'"'"''"'"''
+<192.168.64.4> Escalation succeeded
+<192.168.64.4> (0, b'\r\n{"ansible_facts": {"ansible_distribution": "Ubuntu", "ansible_distribution_release": "noble", "ansible_distribution_version": "24.04", "ansible_distribution_major_version": "24", "ansible_distribution_file_path": "/etc/os-release", "ansible_distribution_file_variety": "Debian", "ansible_distribution_file_parsed": true, "ansible_os_family": "Debian", "ansible_ssh_host_key_rsa_public": "AAAAB3NzaC1yc2EAAAADAQABAAABgQDQbwIL5ZDQTZ9GNrxbsodz6IPHQm/hcLwieO03uPCrDYfZu3sCRFmQ7q0v2BVEXKwtO/dsywgEei7pTDOuaH7qR26tWgz2jhaDCrg7zypHzyofo7G+DlplMoXm8wDw0M7/3A637RthZGrjmFTY/xjtj68GL/NMmLI4DQYA+F9AZ/RCXp2f8CTmBOlpaCjYt9wfOG7g60ESLe9Vr2Jf34/GBAVjzOLsSHE7LNqev2D/VT5jZkP8ZPYSd7aHzVVbWXDsTFe8HUBYlI17oTr5rhXm1BKILWOiUJfiVofwltaVzMskVV/183p7VfxVb/1ggo1cZZEDE43cYo0rekhFg9YQxyrRr26CLEkmACzGX1KmTR3cDgxcLX63t5GL8+mlBP7Jkf/lWAW181gc0btElUEAqBanAtUAPjkrsr42gAvssEEpPP4wT9KgY83nOQ4JKy1/odPdkyi+FoB5pwGaWjngdTEE5JczzEoDrufBg+tZdxEN8K4m1jEIyU1NELRDWvk=", "ansible_ssh_host_key_rsa_public_keytype": "ssh-rsa", "ansible_ssh_host_key_ecdsa_public": "AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBJ/DnEFdxRD4WHVkP0nW0+SRXuRZ7QZETZpB3phIGOKYFDFcGct6QZLm6EaWIxTSTsh1RZqOwTiuU91TT03d4hM=", "ansible_ssh_host_key_ecdsa_public_keytype": "ecdsa-sha2-nistp256", "ansible_ssh_host_key_ed25519_public": "AAAAC3NzaC1lZDI1NTE5AAAAIDfpGjmf1C3DNgvkjdPFgltrN1y9f48ZJc5kva3JyS9C", "ansible_ssh_host_key_ed25519_public_keytype": "ssh-ed25519", "ansible_virtualization_role": "guest", "ansible_virtualization_type": "kvm", "ansible_virtualization_tech_guest": ["kvm"], "ansible_virtualization_tech_host": [], "ansible_iscsi_iqn": "", "ansible_systemd": {"features": "+PAM +AUDIT +SELINUX +APPARMOR +IMA +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBFDISK +PCRE2 -PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD -BPF_FRAMEWORK -XKBCOMMON +UTMP +SYSVINIT default-hierarchy=unified", "version": 255}, "ansible_hostnqn": "", "ansible_user_id": "root", "ansible_user_uid": 0, "ansible_user_gid": 0, "ansible_user_gecos": "root", "ansible_user_dir": "/root", "ansible_user_shell": "/bin/bash", "ansible_real_user_id": 0, "ansible_effective_user_id": 0, "ansible_real_group_id": 0, "ansible_effective_group_id": 0, "ansible_dns": {"nameservers": ["127.0.0.53"], "options": {"edns0": true, "trust-ad": true}, "search": ["."]}, "ansible_is_chroot": false, "ansible_system": "Linux", "ansible_kernel": "6.8.0-117-generic", "ansible_kernel_version": "#117-Ubuntu SMP PREEMPT_DYNAMIC Thu May  7 17:26:37 UTC 2026", "ansible_machine": "aarch64", "ansible_python_version": "3.12.3", "ansible_fqdn": "mirror-ansible", "ansible_hostname": "mirror-ansible", "ansible_nodename": "mirror-ansible", "ansible_domain": "", "ansible_userspace_bits": "64", "ansible_architecture": "aarch64", "ansible_machine_id": "321ec229cd1d4c70bc08c080846abdb6", "ansible_local": {}, "ansible_processor": ["0", "1"], "ansible_processor_count": 2, "ansible_processor_cores": 1, "ansible_processor_threads_per_core": 1, "ansible_processor_vcpus": 2, "ansible_processor_nproc": 2, "ansible_memtotal_mb": 1955, "ansible_memfree_mb": 1050, "ansible_swaptotal_mb": 0, "ansible_swapfree_mb": 0, "ansible_memory_mb": {"real": {"total": 1955, "used": 905, "free": 1050}, "nocache": {"free": 1754, "used": 201}, "swap": {"total": 0, "free": 0, "used": 0, "cached": 0}}, "ansible_bios_date": "03/01/2023", "ansible_bios_vendor": "EDK II", "ansible_bios_version": "edk2-stable202302-for-qemu", "ansible_board_asset_tag": "NA", "ansible_board_name": "NA", "ansible_board_serial": "NA", "ansible_board_vendor": "NA", "ansible_board_version": "NA", "ansible_chassis_asset_tag": "NA", "ansible_chassis_serial": "NA", "ansible_chassis_vendor": "QEMU", "ansible_chassis_version": "virt-8.2", "ansible_form_factor": "Other", "ansible_product_name": "QEMU Virtual Machine", "ansible_product_serial": "NA", "ansible_product_uuid": "NA", "ansible_product_version": "virt-8.2", "ansible_system_vendor": "QEMU", "ansible_devices": {"loop1": {"virtual": 1, "links": {"ids": [], "uuids": [], "labels": [], "masters": []}, "vendor": null, "model": null, "sas_address": null, "sas_device_handle": null, "removable": "0", "support_discard": "0", "partitions": {}, "rotational": "1", "scheduler_mode": "none", "sectorsize": "512", "sectors": 0, "size": "0.00 Bytes", "host": "", "holders": []}, "loop6": {"virtual": 1, "links": {"ids": [], "uuids": [], "labels": [], "masters": []}, "vendor": null, "model": null, "sas_address": null, "sas_device_handle": null, "removable": "0", "support_discard": "0", "partitions": {}, "rotational": "1", "scheduler_mode": "none", "sectorsize": "512", "sectors": 0, "size": "0.00 Bytes", "host": "", "holders": []}, "loop4": {"virtual": 1, "links": {"ids": [], "uuids": [], "labels": [], "masters": []}, "vendor": null, "model": null, "sas_address": null, "sas_device_handle": null, "removable": "0", "support_discard": "0", "partitions": {}, "rotational": "1", "scheduler_mode": "none", "sectorsize": "512", "sectors": 0, "size": "0.00 Bytes", "host": "", "holders": []}, "loop2": {"virtual": 1, "links": {"ids": [], "uuids": [], "labels": [], "masters": []}, "vendor": null, "model": null, "sas_address": null, "sas_device_handle": null, "removable": "0", "support_discard": "0", "partitions": {}, "rotational": "1", "scheduler_mode": "none", "sectorsize": "512", "sectors": 0, "size": "0.00 Bytes", "host": "", "holders": []}, "loop0": {"virtual": 1, "links": {"ids": [], "uuids": [], "labels": [], "masters": []}, "vendor": null, "model": null, "sas_address": null, "sas_device_handle": null, "removable": "0", "support_discard": "4096", "partitions": {}, "rotational": "1", "scheduler_mode": "none", "sectorsize": "512", "sectors": 0, "size": "0.00 Bytes", "host": "", "holders": []}, "loop7": {"virtual": 1, "links": {"ids": [], "uuids": [], "labels": [], "masters": []}, "vendor": null, "model": null, "sas_address": null, "sas_device_handle": null, "removable": "0", "support_discard": "0", "partitions": {}, "rotational": "1", "scheduler_mode": "none", "sectorsize": "512", "sectors": 0, "size": "0.00 Bytes", "host": "", "holders": []}, "sda": {"virtual": 1, "links": {"ids": ["scsi-0QEMU_QEMU_HARDDISK_hda"], "uuids": [], "labels": [], "masters": []}, "vendor": "QEMU", "model": "QEMU HARDDISK", "sas_address": null, "sas_device_handle": null, "removable": "0", "support_discard": "4096", "partitions": {"sda16": {"links": {"ids": ["scsi-0QEMU_QEMU_HARDDISK_hda-part16"], "uuids": ["a1399ad6-9c98-4d92-ace4-83b52aec56b8"], "labels": ["BOOT"], "masters": []}, "start": "206848", "sectorsize": 512, "sectors": 1890305, "size": "923.00 MB", "uuid": "a1399ad6-9c98-4d92-ace4-83b52aec56b8", "holders": []}, "sda15": {"links": {"ids": ["scsi-0QEMU_QEMU_HARDDISK_hda-part15"], "uuids": ["E3A1-8150"], "labels": ["UEFI"], "masters": []}, "start": "2048", "sectorsize": 512, "sectors": 202753, "size": "99.00 MB", "uuid": "E3A1-8150", "holders": []}, "sda1": {"links": {"ids": ["scsi-0QEMU_QEMU_HARDDISK_hda-part1"], "uuids": ["a099dcd2-8bff-4071-a3e7-6a57b9c4a263"], "labels": ["cloudimg-rootfs"], "masters": []}, "start": "2099200", "sectorsize": 512, "sectors": 39843807, "size": "19.00 GB", "uuid": "a099dcd2-8bff-4071-a3e7-6a57b9c4a263", "holders": []}}, "rotational": "1", "scheduler_mode": "none", "sectorsize": "512", "sectors": 41943040, "size": "20.00 GB", "host": "SCSI storage controller: Red Hat, Inc. Virtio SCSI", "holders": []}, "loop5": {"virtual": 1, "links": {"ids": [], "uuids": [], "labels": [], "masters": []}, "vendor": null, "model": null, "sas_address": null, "sas_device_handle": null, "removable": "0", "support_discard": "0", "partitions": {}, "rotational": "1", "scheduler_mode": "none", "sectorsize": "512", "sectors": 0, "size": "0.00 Bytes", "host": "", "holders": []}, "vda": {"virtual": 1, "links": {"ids": [], "uuids": [], "labels": ["cidata"], "masters": []}, "vendor": "0x1af4", "model": null, "sas_address": null, "sas_device_handle": null, "removable": "0", "support_discard": "512", "partitions": {}, "rotational": "1", "scheduler_mode": "none", "sectorsize": "512", "sectors": 108, "size": "54.00 KB", "host": "SCSI storage controller: Red Hat, Inc. Virtio block device", "holders": []}, "loop3": {"virtual": 1, "links": {"ids": [], "uuids": [], "labels": [], "masters": []}, "vendor": null, "model": null, "sas_address": null, "sas_device_handle": null, "removable": "0", "support_discard": "0", "partitions": {}, "rotational": "1", "scheduler_mode": "none", "sectorsize": "512", "sectors": 0, "size": "0.00 Bytes", "host": "", "holders": []}}, "ansible_device_links": {"ids": {"sda15": ["scsi-0QEMU_QEMU_HARDDISK_hda-part15"], "sda16": ["scsi-0QEMU_QEMU_HARDDISK_hda-part16"], "sda1": ["scsi-0QEMU_QEMU_HARDDISK_hda-part1"], "sda": ["scsi-0QEMU_QEMU_HARDDISK_hda"]}, "uuids": {"sda15": ["E3A1-8150"], "sda16": ["a1399ad6-9c98-4d92-ace4-83b52aec56b8"], "sda1": ["a099dcd2-8bff-4071-a3e7-6a57b9c4a263"]}, "labels": {"sda15": ["UEFI"], "sda16": ["BOOT"], "sda1": ["cloudimg-rootfs"], "vda": ["cidata"]}, "masters": {}}, "ansible_uptime_seconds": 231, "ansible_lvm": {"lvs": {}, "vgs": {}, "pvs": {}}, "ansible_mounts": [{"mount": "/", "device": "/dev/sda1", "fstype": "ext4", "options": "rw,relatime,discard,errors=remount-ro,commit=30", "dump": 0, "passno": 0, "size_total": 19682557952, "size_available": 17500913664, "block_size": 4096, "block_total": 4805312, "block_available": 4272684, "block_used": 532628, "inode_total": 2490368, "inode_available": 2402200, "inode_used": 88168, "uuid": "a099dcd2-8bff-4071-a3e7-6a57b9c4a263"}, {"mount": "/boot", "device": "/dev/sda16", "fstype": "ext4", "options": "rw,relatime", "dump": 0, "passno": 0, "size_total": 933457920, "size_available": 805265408, "block_size": 4096, "block_total": 227895, "block_available": 196598, "block_used": 31297, "inode_total": 59136, "inode_available": 58876, "inode_used": 260, "uuid": "a1399ad6-9c98-4d92-ace4-83b52aec56b8"}, {"mount": "/boot/efi", "device": "/dev/sda15", "fstype": "vfat", "options": "rw,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=iso8859-1,shortname=mixed,errors=remount-ro", "dump": 0, "passno": 0, "size_total": 102185984, "size_available": 95547904, "block_size": 512, "block_total": 199582, "block_available": 186617, "block_used": 12965, "inode_total": 0, "inode_available": 0, "inode_used": 0, "uuid": "E3A1-8150"}], "ansible_fips": false, "ansible_apparmor": {"status": "enabled"}, "ansible_system_capabilities_enforced": "False", "ansible_system_capabilities": [], "ansible_interfaces": ["enp0s1", "lo"], "ansible_lo": {"device": "lo", "mtu": 65536, "active": true, "type": "loopback", "promisc": false, "ipv4": {"address": "127.0.0.1", "broadcast": "", "netmask": "255.0.0.0", "network": "127.0.0.0", "prefix": "8"}, "ipv6": [{"address": "::1", "prefix": "128", "scope": "host"}], "features": {"rx_checksumming": "on [fixed]", "tx_checksumming": "on", "tx_checksum_ipv4": "off [fixed]", "tx_checksum_ip_generic": "on [fixed]", "tx_checksum_ipv6": "off [fixed]", "tx_checksum_fcoe_crc": "off [fixed]", "tx_checksum_sctp": "on [fixed]", "scatter_gather": "on", "tx_scatter_gather": "on [fixed]", "tx_scatter_gather_fraglist": "on [fixed]", "tcp_segmentation_offload": "on", "tx_tcp_segmentation": "on", "tx_tcp_ecn_segmentation": "on", "tx_tcp_mangleid_segmentation": "on", "tx_tcp6_segmentation": "on", "generic_segmentation_offload": "on", "generic_receive_offload": "on", "large_receive_offload": "off [fixed]", "rx_vlan_offload": "off [fixed]", "tx_vlan_offload": "off [fixed]", "ntuple_filters": "off [fixed]", "receive_hashing": "off [fixed]", "highdma": "on [fixed]", "rx_vlan_filter": "off [fixed]", "vlan_challenged": "on [fixed]", "tx_lockless": "on [fixed]", "netns_local": "on [fixed]", "tx_gso_robust": "off [fixed]", "tx_fcoe_segmentation": "off [fixed]", "tx_gre_segmentation": "off [fixed]", "tx_gre_csum_segmentation": "off [fixed]", "tx_ipxip4_segmentation": "off [fixed]", "tx_ipxip6_segmentation": "off [fixed]", "tx_udp_tnl_segmentation": "off [fixed]", "tx_udp_tnl_csum_segmentation": "off [fixed]", "tx_gso_partial": "off [fixed]", "tx_tunnel_remcsum_segmentation": "off [fixed]", "tx_sctp_segmentation": "on", "tx_esp_segmentation": "off [fixed]", "tx_udp_segmentation": "on", "tx_gso_list": "on", "fcoe_mtu": "off [fixed]", "tx_nocache_copy": "off [fixed]", "loopback": "on [fixed]", "rx_fcs": "off [fixed]", "rx_all": "off [fixed]", "tx_vlan_stag_hw_insert": "off [fixed]", "rx_vlan_stag_hw_parse": "off [fixed]", "rx_vlan_stag_filter": "off [fixed]", "l2_fwd_offload": "off [fixed]", "hw_tc_offload": "off [fixed]", "esp_hw_offload": "off [fixed]", "esp_tx_csum_hw_offload": "off [fixed]", "rx_udp_tunnel_port_offload": "off [fixed]", "tls_hw_tx_offload": "off [fixed]", "tls_hw_rx_offload": "off [fixed]", "rx_gro_hw": "off [fixed]", "tls_hw_record": "off [fixed]", "rx_gro_list": "off", "macsec_hw_offload": "off [fixed]", "rx_udp_gro_forwarding": "off", "hsr_tag_ins_offload": "off [fixed]", "hsr_tag_rm_offload": "off [fixed]", "hsr_fwd_offload": "off [fixed]", "hsr_dup_offload": "off [fixed]"}, "timestamping": [], "hw_timestamp_filters": []}, "ansible_enp0s1": {"device": "enp0s1", "macaddress": "52:54:00:ff:ca:3b", "mtu": 1500, "active": true, "type": "ether", "pciid": "virtio0", "speed": -1, "promisc": false, "ipv4": {"address": "192.168.64.4", "broadcast": "", "netmask": "255.255.255.0", "network": "192.168.64.0", "prefix": "24"}, "ipv6": [{"address": "fd70:58fc:1ba2:a174:5054:ff:feff:ca3b", "prefix": "64", "scope": "global"}, {"address": "fe80::5054:ff:feff:ca3b", "prefix": "64", "scope": "link"}], "features": {"rx_checksumming": "on [fixed]", "tx_checksumming": "off", "tx_checksum_ipv4": "off [fixed]", "tx_checksum_ip_generic": "off [fixed]", "tx_checksum_ipv6": "off [fixed]", "tx_checksum_fcoe_crc": "off [fixed]", "tx_checksum_sctp": "off [fixed]", "scatter_gather": "off", "tx_scatter_gather": "off [fixed]", "tx_scatter_gather_fraglist": "off [fixed]", "tcp_segmentation_offload": "off", "tx_tcp_segmentation": "off [fixed]", "tx_tcp_ecn_segmentation": "off [fixed]", "tx_tcp_mangleid_segmentation": "off [fixed]", "tx_tcp6_segmentation": "off [fixed]", "generic_segmentation_offload": "off [requested on]", "generic_receive_offload": "on", "large_receive_offload": "off [fixed]", "rx_vlan_offload": "off [fixed]", "tx_vlan_offload": "off [fixed]", "ntuple_filters": "off [fixed]", "receive_hashing": "off [fixed]", "highdma": "on [fixed]", "rx_vlan_filter": "on [fixed]", "vlan_challenged": "off [fixed]", "tx_lockless": "off [fixed]", "netns_local": "off [fixed]", "tx_gso_robust": "off [fixed]", "tx_fcoe_segmentation": "off [fixed]", "tx_gre_segmentation": "off [fixed]", "tx_gre_csum_segmentation": "off [fixed]", "tx_ipxip4_segmentation": "off [fixed]", "tx_ipxip6_segmentation": "off [fixed]", "tx_udp_tnl_segmentation": "off [fixed]", "tx_udp_tnl_csum_segmentation": "off [fixed]", "tx_gso_partial": "off [fixed]", "tx_tunnel_remcsum_segmentation": "off [fixed]", "tx_sctp_segmentation": "off [fixed]", "tx_esp_segmentation": "off [fixed]", "tx_udp_segmentation": "off [fixed]", "tx_gso_list": "off [fixed]", "fcoe_mtu": "off [fixed]", "tx_nocache_copy": "off", "loopback": "off [fixed]", "rx_fcs": "off [fixed]", "rx_all": "off [fixed]", "tx_vlan_stag_hw_insert": "off [fixed]", "rx_vlan_stag_hw_parse": "off [fixed]", "rx_vlan_stag_filter": "off [fixed]", "l2_fwd_offload": "off [fixed]", "hw_tc_offload": "off [fixed]", "esp_hw_offload": "off [fixed]", "esp_tx_csum_hw_offload": "off [fixed]", "rx_udp_tunnel_port_offload": "off [fixed]", "tls_hw_tx_offload": "off [fixed]", "tls_hw_rx_offload": "off [fixed]", "rx_gro_hw": "off", "tls_hw_record": "off [fixed]", "rx_gro_list": "off", "macsec_hw_offload": "off [fixed]", "rx_udp_gro_forwarding": "off", "hsr_tag_ins_offload": "off [fixed]", "hsr_tag_rm_offload": "off [fixed]", "hsr_fwd_offload": "off [fixed]", "hsr_dup_offload": "off [fixed]"}, "timestamping": [], "hw_timestamp_filters": []}, "ansible_default_ipv4": {"gateway": "192.168.64.1", "interface": "enp0s1", "address": "192.168.64.4", "broadcast": "", "netmask": "255.255.255.0", "network": "192.168.64.0", "prefix": "24", "macaddress": "52:54:00:ff:ca:3b", "mtu": 1500, "type": "ether", "alias": "enp0s1"}, "ansible_default_ipv6": {}, "ansible_all_ipv4_addresses": ["192.168.64.4"], "ansible_all_ipv6_addresses": ["fd70:58fc:1ba2:a174:5054:ff:feff:ca3b", "fe80::5054:ff:feff:ca3b"], "ansible_locally_reachable_ips": {"ipv4": ["127.0.0.0/8", "127.0.0.1", "192.168.64.4"], "ipv6": ["::1", "fd70:58fc:1ba2:a174:5054:ff:feff:ca3b", "fe80::5054:ff:feff:ca3b"]}, "ansible_cmdline": {"BOOT_IMAGE": "/vmlinuz-6.8.0-117-generic", "root": "LABEL=cloudimg-rootfs", "ro": true, "console": "ttyAMA0"}, "ansible_proc_cmdline": {"BOOT_IMAGE": "/vmlinuz-6.8.0-117-generic", "root": "LABEL=cloudimg-rootfs", "ro": true, "console": ["tty1", "ttyAMA0"]}, "ansible_pkg_mgr": "apt", "ansible_fibre_channel_wwn": [], "ansible_date_time": {"year": "2026", "month": "06", "weekday": "Tuesday", "weekday_number": "2", "weeknumber": "23", "day": "09", "hour": "02", "minute": "15", "second": "44", "epoch": "1780960544", "epoch_int": "1780960544", "date": "2026-06-09", "time": "02:15:44", "iso8601_micro": "2026-06-08T23:15:44.193651Z", "iso8601": "2026-06-08T23:15:44Z", "iso8601_basic": "20260609T021544193651", "iso8601_basic_short": "20260609T021544", "tz": "MSK", "tz_dst": "MSK", "tz_offset": "+0300"}, "ansible_service_mgr": "systemd", "ansible_selinux_python_present": true, "ansible_selinux": {"status": "disabled"}, "ansible_env": {"SUDO_GID": "1000", "MAIL": "/var/mail/root", "USER": "root", "HOME": "/root", "SUDO_UID": "1000", "LOGNAME": "root", "TERM": "xterm-256color", "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin", "LANG": "C.UTF-8", "SUDO_COMMAND": "/bin/sh -c echo BECOME-SUCCESS-abqfgiuxanrtcjsaquprdtkgcrricwtq ; /usr/bin/python3.12 /home/ubuntu/.ansible/tmp/ansible-tmp-1780960543.329622-46899-135717010803597/AnsiballZ_setup.py", "SHELL": "/bin/bash", "SUDO_USER": "ubuntu", "PWD": "/home/ubuntu"}, "ansible_loadavg": {"1m": 0.033203125, "5m": 0.025390625, "15m": 0.0}, "ansible_lsb": {"id": "Ubuntu", "description": "Ubuntu 24.04.4 LTS", "release": "24.04", "codename": "noble", "major_release": "24"}, "ansible_python": {"version": {"major": 3, "minor": 12, "micro": 3, "releaselevel": "final", "serial": 0}, "version_info": [3, 12, 3, "final", 0], "executable": "/usr/bin/python3.12", "has_sslcontext": true, "type": "cpython"}, "gather_subset": ["all"], "module_setup": true}}\r\n', b'Shared connection to 192.168.64.4 closed.\r\n')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'rm -f -r /home/ubuntu/.ansible/tmp/ansible-tmp-1780960543.329622-46899-135717010803597/ > /dev/null 2>&1'"'"''
+<192.168.64.4> (0, b'', b'')
+ok: [192.168.64.4]
+
+TASK [Install runtime dependencies] ********************************************
+task path: /Users/chudnovsky/Documents/ubuntu-mirror-snapshots/deploy/native/ansible/playbook.yml:21
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'echo ~ubuntu'"'"''
+<192.168.64.4> (0, b'/home/ubuntu\n', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'( umask 77 && mkdir -p "` echo /home/ubuntu/.ansible/tmp `"&& mkdir "` echo /home/ubuntu/.ansible/tmp/ansible-tmp-1780960544.123858-46908-91697466829620 `" && echo ansible-tmp-1780960544.123858-46908-91697466829620="` echo /home/ubuntu/.ansible/tmp/ansible-tmp-1780960544.123858-46908-91697466829620 `" )'"'"''
+<192.168.64.4> (0, b'ansible-tmp-1780960544.123858-46908-91697466829620=/home/ubuntu/.ansible/tmp/ansible-tmp-1780960544.123858-46908-91697466829620\n', b'')
+Using module file /opt/homebrew/Cellar/ansible/14.0.0/libexec/lib/python3.14/site-packages/ansible/modules/apt.py
+<192.168.64.4> PUT /Users/chudnovsky/.ansible/tmp/ansible-local-468962isu7ean/tmp4ma7a7ho TO /home/ubuntu/.ansible/tmp/ansible-tmp-1780960544.123858-46908-91697466829620/AnsiballZ_apt.py
+<192.168.64.4> SSH: EXEC sftp -b - -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 '[192.168.64.4]'
+<192.168.64.4> (0, b'sftp> put /Users/chudnovsky/.ansible/tmp/ansible-local-468962isu7ean/tmp4ma7a7ho /home/ubuntu/.ansible/tmp/ansible-tmp-1780960544.123858-46908-91697466829620/AnsiballZ_apt.py\n', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'chmod u+rwx /home/ubuntu/.ansible/tmp/ansible-tmp-1780960544.123858-46908-91697466829620/ /home/ubuntu/.ansible/tmp/ansible-tmp-1780960544.123858-46908-91697466829620/AnsiballZ_apt.py'"'"''
+<192.168.64.4> (0, b'', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 -tt 192.168.64.4 '/bin/sh -c '"'"'sudo -H -S -n  -u root /bin/sh -c '"'"'"'"'"'"'"'"'echo BECOME-SUCCESS-xpwdzvbunkjduebplcdsiyoxwzbbcxax ; /usr/bin/python3.12 /home/ubuntu/.ansible/tmp/ansible-tmp-1780960544.123858-46908-91697466829620/AnsiballZ_apt.py'"'"'"'"'"'"'"'"''"'"''
+<192.168.64.4> Escalation succeeded
+<192.168.64.4> (0, b'\r\n{"changed": false, "cache_updated": false, "cache_update_time": 1780960322}\r\n', b'Shared connection to 192.168.64.4 closed.\r\n')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'rm -f -r /home/ubuntu/.ansible/tmp/ansible-tmp-1780960544.123858-46908-91697466829620/ > /dev/null 2>&1'"'"''
+<192.168.64.4> (0, b'', b'')
+ok: [192.168.64.4] => {
+    "cache_update_time": 1780960322,
+    "cache_updated": false,
+    "changed": false
+}
+
+TASK [Ensure mirror root exists] ***********************************************
+task path: /Users/chudnovsky/Documents/ubuntu-mirror-snapshots/deploy/native/ansible/playbook.yml:31
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'echo ~ubuntu'"'"''
+<192.168.64.4> (0, b'/home/ubuntu\n', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'( umask 77 && mkdir -p "` echo /home/ubuntu/.ansible/tmp `"&& mkdir "` echo /home/ubuntu/.ansible/tmp/ansible-tmp-1780960544.633556-46922-280971392200898 `" && echo ansible-tmp-1780960544.633556-46922-280971392200898="` echo /home/ubuntu/.ansible/tmp/ansible-tmp-1780960544.633556-46922-280971392200898 `" )'"'"''
+<192.168.64.4> (0, b'ansible-tmp-1780960544.633556-46922-280971392200898=/home/ubuntu/.ansible/tmp/ansible-tmp-1780960544.633556-46922-280971392200898\n', b'')
+Using module file /opt/homebrew/Cellar/ansible/14.0.0/libexec/lib/python3.14/site-packages/ansible/modules/file.py
+<192.168.64.4> PUT /Users/chudnovsky/.ansible/tmp/ansible-local-468962isu7ean/tmppue52mys TO /home/ubuntu/.ansible/tmp/ansible-tmp-1780960544.633556-46922-280971392200898/AnsiballZ_file.py
+<192.168.64.4> SSH: EXEC sftp -b - -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 '[192.168.64.4]'
+<192.168.64.4> (0, b'sftp> put /Users/chudnovsky/.ansible/tmp/ansible-local-468962isu7ean/tmppue52mys /home/ubuntu/.ansible/tmp/ansible-tmp-1780960544.633556-46922-280971392200898/AnsiballZ_file.py\n', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'chmod u+rwx /home/ubuntu/.ansible/tmp/ansible-tmp-1780960544.633556-46922-280971392200898/ /home/ubuntu/.ansible/tmp/ansible-tmp-1780960544.633556-46922-280971392200898/AnsiballZ_file.py'"'"''
+<192.168.64.4> (0, b'', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 -tt 192.168.64.4 '/bin/sh -c '"'"'sudo -H -S -n  -u root /bin/sh -c '"'"'"'"'"'"'"'"'echo BECOME-SUCCESS-cqhkwaqxdgxqzjmxjotuxuvhewfldhev ; /usr/bin/python3.12 /home/ubuntu/.ansible/tmp/ansible-tmp-1780960544.633556-46922-280971392200898/AnsiballZ_file.py'"'"'"'"'"'"'"'"''"'"''
+<192.168.64.4> Escalation succeeded
+<192.168.64.4> (0, b'\r\n{"path": "/srv/ubuntu-mirror", "changed": false, "uid": 0, "gid": 0, "owner": "root", "group": "root", "mode": "0755", "state": "directory", "size": 4096}\r\n', b'Shared connection to 192.168.64.4 closed.\r\n')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'rm -f -r /home/ubuntu/.ansible/tmp/ansible-tmp-1780960544.633556-46922-280971392200898/ > /dev/null 2>&1'"'"''
+<192.168.64.4> (0, b'', b'')
+ok: [192.168.64.4] => {
+    "changed": false,
+    "gid": 0,
+    "group": "root",
+    "mode": "0755",
+    "owner": "root",
+    "path": "/srv/ubuntu-mirror",
+    "size": 4096,
+    "state": "directory",
+    "uid": 0
+}
+
+TASK [Copy mirror.py] **********************************************************
+task path: /Users/chudnovsky/Documents/ubuntu-mirror-snapshots/deploy/native/ansible/playbook.yml:39
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'echo ~ubuntu'"'"''
+<192.168.64.4> (0, b'/home/ubuntu\n', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'( umask 77 && mkdir -p "` echo /home/ubuntu/.ansible/tmp `"&& mkdir "` echo /home/ubuntu/.ansible/tmp/ansible-tmp-1780960544.832709-46930-8307286052040 `" && echo ansible-tmp-1780960544.832709-46930-8307286052040="` echo /home/ubuntu/.ansible/tmp/ansible-tmp-1780960544.832709-46930-8307286052040 `" )'"'"''
+<192.168.64.4> (0, b'ansible-tmp-1780960544.832709-46930-8307286052040=/home/ubuntu/.ansible/tmp/ansible-tmp-1780960544.832709-46930-8307286052040\n', b'')
+Using module file /opt/homebrew/Cellar/ansible/14.0.0/libexec/lib/python3.14/site-packages/ansible/modules/stat.py
+<192.168.64.4> PUT /Users/chudnovsky/.ansible/tmp/ansible-local-468962isu7ean/tmpepq1dq5l TO /home/ubuntu/.ansible/tmp/ansible-tmp-1780960544.832709-46930-8307286052040/AnsiballZ_stat.py
+<192.168.64.4> SSH: EXEC sftp -b - -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 '[192.168.64.4]'
+<192.168.64.4> (0, b'sftp> put /Users/chudnovsky/.ansible/tmp/ansible-local-468962isu7ean/tmpepq1dq5l /home/ubuntu/.ansible/tmp/ansible-tmp-1780960544.832709-46930-8307286052040/AnsiballZ_stat.py\n', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'chmod u+rwx /home/ubuntu/.ansible/tmp/ansible-tmp-1780960544.832709-46930-8307286052040/ /home/ubuntu/.ansible/tmp/ansible-tmp-1780960544.832709-46930-8307286052040/AnsiballZ_stat.py'"'"''
+<192.168.64.4> (0, b'', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 -tt 192.168.64.4 '/bin/sh -c '"'"'sudo -H -S -n  -u root /bin/sh -c '"'"'"'"'"'"'"'"'echo BECOME-SUCCESS-cutylnsgpaizhccfydgmhwiegazgotao ; /usr/bin/python3.12 /home/ubuntu/.ansible/tmp/ansible-tmp-1780960544.832709-46930-8307286052040/AnsiballZ_stat.py'"'"'"'"'"'"'"'"''"'"''
+<192.168.64.4> Escalation succeeded
+<192.168.64.4> (0, b'\r\n{"changed": false, "stat": {"exists": false}}\r\n', b'Shared connection to 192.168.64.4 closed.\r\n')
+<192.168.64.4> PUT /Users/chudnovsky/Documents/ubuntu-mirror-snapshots/src/mirror.py TO /home/ubuntu/.ansible/tmp/ansible-tmp-1780960544.832709-46930-8307286052040/.source.py
+<192.168.64.4> SSH: EXEC sftp -b - -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 '[192.168.64.4]'
+<192.168.64.4> (0, b'sftp> put /Users/chudnovsky/Documents/ubuntu-mirror-snapshots/src/mirror.py /home/ubuntu/.ansible/tmp/ansible-tmp-1780960544.832709-46930-8307286052040/.source.py\n', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'chmod u+rwx /home/ubuntu/.ansible/tmp/ansible-tmp-1780960544.832709-46930-8307286052040/ /home/ubuntu/.ansible/tmp/ansible-tmp-1780960544.832709-46930-8307286052040/.source.py'"'"''
+<192.168.64.4> (0, b'', b'')
+Using module file /opt/homebrew/Cellar/ansible/14.0.0/libexec/lib/python3.14/site-packages/ansible/modules/copy.py
+<192.168.64.4> PUT /Users/chudnovsky/.ansible/tmp/ansible-local-468962isu7ean/tmpmup7hgr9 TO /home/ubuntu/.ansible/tmp/ansible-tmp-1780960544.832709-46930-8307286052040/AnsiballZ_copy.py
+<192.168.64.4> SSH: EXEC sftp -b - -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 '[192.168.64.4]'
+<192.168.64.4> (0, b'sftp> put /Users/chudnovsky/.ansible/tmp/ansible-local-468962isu7ean/tmpmup7hgr9 /home/ubuntu/.ansible/tmp/ansible-tmp-1780960544.832709-46930-8307286052040/AnsiballZ_copy.py\n', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'chmod u+rwx /home/ubuntu/.ansible/tmp/ansible-tmp-1780960544.832709-46930-8307286052040/ /home/ubuntu/.ansible/tmp/ansible-tmp-1780960544.832709-46930-8307286052040/AnsiballZ_copy.py'"'"''
+<192.168.64.4> (0, b'', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 -tt 192.168.64.4 '/bin/sh -c '"'"'sudo -H -S -n  -u root /bin/sh -c '"'"'"'"'"'"'"'"'echo BECOME-SUCCESS-mjdrteuqukduvmbjmealnatjkwbjrcfi ; /usr/bin/python3.12 /home/ubuntu/.ansible/tmp/ansible-tmp-1780960544.832709-46930-8307286052040/AnsiballZ_copy.py'"'"'"'"'"'"'"'"''"'"''
+<192.168.64.4> Escalation succeeded
+<192.168.64.4> (0, b'\r\n{"dest": "/usr/local/bin/mirror.py", "src": "/home/ubuntu/.ansible/tmp/ansible-tmp-1780960544.832709-46930-8307286052040/.source.py", "md5sum": "18a704c36484f6c4e1122bf22fadd34d", "checksum": "5ae98695680aaf7f631ea70762b02a0c6efbc1c9", "changed": true, "uid": 0, "gid": 0, "owner": "root", "group": "root", "mode": "0755", "state": "file", "size": 9641}\r\n', b'Shared connection to 192.168.64.4 closed.\r\n')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'rm -f -r /home/ubuntu/.ansible/tmp/ansible-tmp-1780960544.832709-46930-8307286052040/ > /dev/null 2>&1'"'"''
+<192.168.64.4> (0, b'', b'')
+changed: [192.168.64.4] => {
+    "changed": true,
+    "checksum": "5ae98695680aaf7f631ea70762b02a0c6efbc1c9",
+    "dest": "/usr/local/bin/mirror.py",
+    "diff": [],
+    "gid": 0,
+    "group": "root",
+    "md5sum": "18a704c36484f6c4e1122bf22fadd34d",
+    "mode": "0755",
+    "owner": "root",
+    "size": 9641,
+    "src": "/home/ubuntu/.ansible/tmp/ansible-tmp-1780960544.832709-46930-8307286052040/.source.py",
+    "state": "file",
+    "uid": 0
+}
+
+TASK [Copy rollback.py] ********************************************************
+task path: /Users/chudnovsky/Documents/ubuntu-mirror-snapshots/deploy/native/ansible/playbook.yml:45
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'echo ~ubuntu'"'"''
+<192.168.64.4> (0, b'/home/ubuntu\n', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'( umask 77 && mkdir -p "` echo /home/ubuntu/.ansible/tmp `"&& mkdir "` echo /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.213111-46945-243896805257211 `" && echo ansible-tmp-1780960545.213111-46945-243896805257211="` echo /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.213111-46945-243896805257211 `" )'"'"''
+<192.168.64.4> (0, b'ansible-tmp-1780960545.213111-46945-243896805257211=/home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.213111-46945-243896805257211\n', b'')
+Using module file /opt/homebrew/Cellar/ansible/14.0.0/libexec/lib/python3.14/site-packages/ansible/modules/stat.py
+<192.168.64.4> PUT /Users/chudnovsky/.ansible/tmp/ansible-local-468962isu7ean/tmpy59wnkbl TO /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.213111-46945-243896805257211/AnsiballZ_stat.py
+<192.168.64.4> SSH: EXEC sftp -b - -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 '[192.168.64.4]'
+<192.168.64.4> (0, b'sftp> put /Users/chudnovsky/.ansible/tmp/ansible-local-468962isu7ean/tmpy59wnkbl /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.213111-46945-243896805257211/AnsiballZ_stat.py\n', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'chmod u+rwx /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.213111-46945-243896805257211/ /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.213111-46945-243896805257211/AnsiballZ_stat.py'"'"''
+<192.168.64.4> (0, b'', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 -tt 192.168.64.4 '/bin/sh -c '"'"'sudo -H -S -n  -u root /bin/sh -c '"'"'"'"'"'"'"'"'echo BECOME-SUCCESS-zkpyrlvigrmijdclkacdwfzwdxjjhbvi ; /usr/bin/python3.12 /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.213111-46945-243896805257211/AnsiballZ_stat.py'"'"'"'"'"'"'"'"''"'"''
+<192.168.64.4> Escalation succeeded
+<192.168.64.4> (0, b'\r\n{"changed": false, "stat": {"exists": false}}\r\n', b'Shared connection to 192.168.64.4 closed.\r\n')
+<192.168.64.4> PUT /Users/chudnovsky/Documents/ubuntu-mirror-snapshots/src/rollback.py TO /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.213111-46945-243896805257211/.source.py
+<192.168.64.4> SSH: EXEC sftp -b - -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 '[192.168.64.4]'
+<192.168.64.4> (0, b'sftp> put /Users/chudnovsky/Documents/ubuntu-mirror-snapshots/src/rollback.py /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.213111-46945-243896805257211/.source.py\n', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'chmod u+rwx /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.213111-46945-243896805257211/ /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.213111-46945-243896805257211/.source.py'"'"''
+<192.168.64.4> (0, b'', b'')
+Using module file /opt/homebrew/Cellar/ansible/14.0.0/libexec/lib/python3.14/site-packages/ansible/modules/copy.py
+<192.168.64.4> PUT /Users/chudnovsky/.ansible/tmp/ansible-local-468962isu7ean/tmpz_vtb_fz TO /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.213111-46945-243896805257211/AnsiballZ_copy.py
+<192.168.64.4> SSH: EXEC sftp -b - -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 '[192.168.64.4]'
+<192.168.64.4> (0, b'sftp> put /Users/chudnovsky/.ansible/tmp/ansible-local-468962isu7ean/tmpz_vtb_fz /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.213111-46945-243896805257211/AnsiballZ_copy.py\n', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'chmod u+rwx /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.213111-46945-243896805257211/ /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.213111-46945-243896805257211/AnsiballZ_copy.py'"'"''
+<192.168.64.4> (0, b'', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 -tt 192.168.64.4 '/bin/sh -c '"'"'sudo -H -S -n  -u root /bin/sh -c '"'"'"'"'"'"'"'"'echo BECOME-SUCCESS-aftitjrkuvnijancbfxucqebuyyyoyon ; /usr/bin/python3.12 /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.213111-46945-243896805257211/AnsiballZ_copy.py'"'"'"'"'"'"'"'"''"'"''
+<192.168.64.4> Escalation succeeded
+<192.168.64.4> (0, b'\r\n{"dest": "/usr/local/bin/rollback.py", "src": "/home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.213111-46945-243896805257211/.source.py", "md5sum": "103122ff131f14b5fe43ef46d4ce5c5b", "checksum": "93abdfdd883463268f686345a0c8d46fd45cbde0", "changed": true, "uid": 0, "gid": 0, "owner": "root", "group": "root", "mode": "0755", "state": "file", "size": 3452}\r\n', b'Shared connection to 192.168.64.4 closed.\r\n')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'rm -f -r /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.213111-46945-243896805257211/ > /dev/null 2>&1'"'"''
+<192.168.64.4> (0, b'', b'')
+changed: [192.168.64.4] => {
+    "changed": true,
+    "checksum": "93abdfdd883463268f686345a0c8d46fd45cbde0",
+    "dest": "/usr/local/bin/rollback.py",
+    "diff": [],
+    "gid": 0,
+    "group": "root",
+    "md5sum": "103122ff131f14b5fe43ef46d4ce5c5b",
+    "mode": "0755",
+    "owner": "root",
+    "size": 3452,
+    "src": "/home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.213111-46945-243896805257211/.source.py",
+    "state": "file",
+    "uid": 0
+}
+
+TASK [Render mirror env file] **************************************************
+task path: /Users/chudnovsky/Documents/ubuntu-mirror-snapshots/deploy/native/ansible/playbook.yml:51
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'echo ~ubuntu'"'"''
+<192.168.64.4> (0, b'/home/ubuntu\n', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'( umask 77 && mkdir -p "` echo /home/ubuntu/.ansible/tmp `"&& mkdir "` echo /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.497835-46960-52217305495913 `" && echo ansible-tmp-1780960545.497835-46960-52217305495913="` echo /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.497835-46960-52217305495913 `" )'"'"''
+<192.168.64.4> (0, b'ansible-tmp-1780960545.497835-46960-52217305495913=/home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.497835-46960-52217305495913\n', b'')
+Using module file /opt/homebrew/Cellar/ansible/14.0.0/libexec/lib/python3.14/site-packages/ansible/modules/stat.py
+<192.168.64.4> PUT /Users/chudnovsky/.ansible/tmp/ansible-local-468962isu7ean/tmp3dis16to TO /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.497835-46960-52217305495913/AnsiballZ_stat.py
+<192.168.64.4> SSH: EXEC sftp -b - -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 '[192.168.64.4]'
+<192.168.64.4> (0, b'sftp> put /Users/chudnovsky/.ansible/tmp/ansible-local-468962isu7ean/tmp3dis16to /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.497835-46960-52217305495913/AnsiballZ_stat.py\n', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'chmod u+rwx /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.497835-46960-52217305495913/ /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.497835-46960-52217305495913/AnsiballZ_stat.py'"'"''
+<192.168.64.4> (0, b'', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 -tt 192.168.64.4 '/bin/sh -c '"'"'sudo -H -S -n  -u root /bin/sh -c '"'"'"'"'"'"'"'"'echo BECOME-SUCCESS-quaewrfnyyfllcmkgfyevrkleihfgayj ; /usr/bin/python3.12 /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.497835-46960-52217305495913/AnsiballZ_stat.py'"'"'"'"'"'"'"'"''"'"''
+<192.168.64.4> Escalation succeeded
+<192.168.64.4> (0, b'\r\n{"changed": false, "stat": {"exists": false}}\r\n', b'Shared connection to 192.168.64.4 closed.\r\n')
+<192.168.64.4> PUT /Users/chudnovsky/.ansible/tmp/ansible-local-468962isu7ean/.wp44zjwm TO /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.497835-46960-52217305495913/.source.env
+<192.168.64.4> SSH: EXEC sftp -b - -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 '[192.168.64.4]'
+<192.168.64.4> (0, b'sftp> put /Users/chudnovsky/.ansible/tmp/ansible-local-468962isu7ean/.wp44zjwm /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.497835-46960-52217305495913/.source.env\n', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'chmod u+rwx /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.497835-46960-52217305495913/ /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.497835-46960-52217305495913/.source.env'"'"''
+<192.168.64.4> (0, b'', b'')
+Using module file /opt/homebrew/Cellar/ansible/14.0.0/libexec/lib/python3.14/site-packages/ansible/modules/copy.py
+<192.168.64.4> PUT /Users/chudnovsky/.ansible/tmp/ansible-local-468962isu7ean/tmpw9lo8xn3 TO /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.497835-46960-52217305495913/AnsiballZ_copy.py
+<192.168.64.4> SSH: EXEC sftp -b - -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 '[192.168.64.4]'
+<192.168.64.4> (0, b'sftp> put /Users/chudnovsky/.ansible/tmp/ansible-local-468962isu7ean/tmpw9lo8xn3 /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.497835-46960-52217305495913/AnsiballZ_copy.py\n', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'chmod u+rwx /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.497835-46960-52217305495913/ /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.497835-46960-52217305495913/AnsiballZ_copy.py'"'"''
+<192.168.64.4> (0, b'', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 -tt 192.168.64.4 '/bin/sh -c '"'"'sudo -H -S -n  -u root /bin/sh -c '"'"'"'"'"'"'"'"'echo BECOME-SUCCESS-evmixbbikbyhvnipyusbsvgskubxause ; /usr/bin/python3.12 /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.497835-46960-52217305495913/AnsiballZ_copy.py'"'"'"'"'"'"'"'"''"'"''
+<192.168.64.4> Escalation succeeded
+<192.168.64.4> (0, b'\r\n{"dest": "/etc/ubuntu-mirror.env", "src": "/home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.497835-46960-52217305495913/.source.env", "md5sum": "c4685237a0655503f2bce9246107a2a1", "checksum": "9508b05e83661c42f00de9a37c3aafcecd443f2a", "changed": true, "uid": 0, "gid": 0, "owner": "root", "group": "root", "mode": "0644", "state": "file", "size": 149}\r\n', b'Shared connection to 192.168.64.4 closed.\r\n')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'rm -f -r /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.497835-46960-52217305495913/ > /dev/null 2>&1'"'"''
+<192.168.64.4> (0, b'', b'')
+changed: [192.168.64.4] => {
+    "changed": true,
+    "checksum": "9508b05e83661c42f00de9a37c3aafcecd443f2a",
+    "dest": "/etc/ubuntu-mirror.env",
+    "diff": [],
+    "gid": 0,
+    "group": "root",
+    "md5sum": "c4685237a0655503f2bce9246107a2a1",
+    "mode": "0644",
+    "owner": "root",
+    "size": 149,
+    "src": "/home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.497835-46960-52217305495913/.source.env",
+    "state": "file",
+    "uid": 0
+}
+
+TASK [Install systemd service unit] ********************************************
+task path: /Users/chudnovsky/Documents/ubuntu-mirror-snapshots/deploy/native/ansible/playbook.yml:62
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'echo ~ubuntu'"'"''
+<192.168.64.4> (0, b'/home/ubuntu\n', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'( umask 77 && mkdir -p "` echo /home/ubuntu/.ansible/tmp `"&& mkdir "` echo /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.783974-46975-104242155785003 `" && echo ansible-tmp-1780960545.783974-46975-104242155785003="` echo /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.783974-46975-104242155785003 `" )'"'"''
+<192.168.64.4> (0, b'ansible-tmp-1780960545.783974-46975-104242155785003=/home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.783974-46975-104242155785003\n', b'')
+Using module file /opt/homebrew/Cellar/ansible/14.0.0/libexec/lib/python3.14/site-packages/ansible/modules/stat.py
+<192.168.64.4> PUT /Users/chudnovsky/.ansible/tmp/ansible-local-468962isu7ean/tmpof16drd2 TO /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.783974-46975-104242155785003/AnsiballZ_stat.py
+<192.168.64.4> SSH: EXEC sftp -b - -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 '[192.168.64.4]'
+<192.168.64.4> (0, b'sftp> put /Users/chudnovsky/.ansible/tmp/ansible-local-468962isu7ean/tmpof16drd2 /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.783974-46975-104242155785003/AnsiballZ_stat.py\n', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'chmod u+rwx /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.783974-46975-104242155785003/ /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.783974-46975-104242155785003/AnsiballZ_stat.py'"'"''
+<192.168.64.4> (0, b'', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 -tt 192.168.64.4 '/bin/sh -c '"'"'sudo -H -S -n  -u root /bin/sh -c '"'"'"'"'"'"'"'"'echo BECOME-SUCCESS-iipkmeiwmyjdooszpwwnnrxwmbjvymik ; /usr/bin/python3.12 /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.783974-46975-104242155785003/AnsiballZ_stat.py'"'"'"'"'"'"'"'"''"'"''
+<192.168.64.4> Escalation succeeded
+<192.168.64.4> (0, b'\r\n{"changed": false, "stat": {"exists": false}}\r\n', b'Shared connection to 192.168.64.4 closed.\r\n')
+<192.168.64.4> PUT /Users/chudnovsky/Documents/ubuntu-mirror-snapshots/deploy/native/systemd/ubuntu-mirror.service TO /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.783974-46975-104242155785003/.source.service
+<192.168.64.4> SSH: EXEC sftp -b - -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 '[192.168.64.4]'
+<192.168.64.4> (0, b'sftp> put /Users/chudnovsky/Documents/ubuntu-mirror-snapshots/deploy/native/systemd/ubuntu-mirror.service /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.783974-46975-104242155785003/.source.service\n', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'chmod u+rwx /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.783974-46975-104242155785003/ /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.783974-46975-104242155785003/.source.service'"'"''
+<192.168.64.4> (0, b'', b'')
+Using module file /opt/homebrew/Cellar/ansible/14.0.0/libexec/lib/python3.14/site-packages/ansible/modules/copy.py
+<192.168.64.4> PUT /Users/chudnovsky/.ansible/tmp/ansible-local-468962isu7ean/tmp0ivu7z9g TO /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.783974-46975-104242155785003/AnsiballZ_copy.py
+<192.168.64.4> SSH: EXEC sftp -b - -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 '[192.168.64.4]'
+<192.168.64.4> (0, b'sftp> put /Users/chudnovsky/.ansible/tmp/ansible-local-468962isu7ean/tmp0ivu7z9g /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.783974-46975-104242155785003/AnsiballZ_copy.py\n', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'chmod u+rwx /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.783974-46975-104242155785003/ /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.783974-46975-104242155785003/AnsiballZ_copy.py'"'"''
+<192.168.64.4> (0, b'', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 -tt 192.168.64.4 '/bin/sh -c '"'"'sudo -H -S -n  -u root /bin/sh -c '"'"'"'"'"'"'"'"'echo BECOME-SUCCESS-vutkqtkqudwjjayamtrfposobskuiqym ; /usr/bin/python3.12 /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.783974-46975-104242155785003/AnsiballZ_copy.py'"'"'"'"'"'"'"'"''"'"''
+<192.168.64.4> Escalation succeeded
+<192.168.64.4> (0, b'\r\n{"dest": "/etc/systemd/system/ubuntu-mirror.service", "src": "/home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.783974-46975-104242155785003/.source.service", "md5sum": "78ff21a9d2ddac366227c561171fdf61", "checksum": "2100bd703d4ab06b13f1f434c559793b7afeb516", "changed": true, "uid": 0, "gid": 0, "owner": "root", "group": "root", "mode": "0644", "state": "file", "size": 589}\r\n', b'Shared connection to 192.168.64.4 closed.\r\n')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'rm -f -r /home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.783974-46975-104242155785003/ > /dev/null 2>&1'"'"''
+<192.168.64.4> (0, b'', b'')
+Notification for handler reload systemd has been saved.
+changed: [192.168.64.4] => {
+    "changed": true,
+    "checksum": "2100bd703d4ab06b13f1f434c559793b7afeb516",
+    "dest": "/etc/systemd/system/ubuntu-mirror.service",
+    "diff": [],
+    "gid": 0,
+    "group": "root",
+    "md5sum": "78ff21a9d2ddac366227c561171fdf61",
+    "mode": "0644",
+    "owner": "root",
+    "size": 589,
+    "src": "/home/ubuntu/.ansible/tmp/ansible-tmp-1780960545.783974-46975-104242155785003/.source.service",
+    "state": "file",
+    "uid": 0
+}
+
+TASK [Install systemd timer unit] **********************************************
+task path: /Users/chudnovsky/Documents/ubuntu-mirror-snapshots/deploy/native/ansible/playbook.yml:69
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'echo ~ubuntu'"'"''
+<192.168.64.4> (0, b'/home/ubuntu\n', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'( umask 77 && mkdir -p "` echo /home/ubuntu/.ansible/tmp `"&& mkdir "` echo /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.066237-46990-93657152448198 `" && echo ansible-tmp-1780960546.066237-46990-93657152448198="` echo /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.066237-46990-93657152448198 `" )'"'"''
+<192.168.64.4> (0, b'ansible-tmp-1780960546.066237-46990-93657152448198=/home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.066237-46990-93657152448198\n', b'')
+Using module file /opt/homebrew/Cellar/ansible/14.0.0/libexec/lib/python3.14/site-packages/ansible/modules/stat.py
+<192.168.64.4> PUT /Users/chudnovsky/.ansible/tmp/ansible-local-468962isu7ean/tmp5p_3lf3j TO /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.066237-46990-93657152448198/AnsiballZ_stat.py
+<192.168.64.4> SSH: EXEC sftp -b - -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 '[192.168.64.4]'
+<192.168.64.4> (0, b'sftp> put /Users/chudnovsky/.ansible/tmp/ansible-local-468962isu7ean/tmp5p_3lf3j /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.066237-46990-93657152448198/AnsiballZ_stat.py\n', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'chmod u+rwx /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.066237-46990-93657152448198/ /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.066237-46990-93657152448198/AnsiballZ_stat.py'"'"''
+<192.168.64.4> (0, b'', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 -tt 192.168.64.4 '/bin/sh -c '"'"'sudo -H -S -n  -u root /bin/sh -c '"'"'"'"'"'"'"'"'echo BECOME-SUCCESS-wutpldkkhyhovcwjdurkifebhqnwhhnh ; /usr/bin/python3.12 /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.066237-46990-93657152448198/AnsiballZ_stat.py'"'"'"'"'"'"'"'"''"'"''
+<192.168.64.4> Escalation succeeded
+<192.168.64.4> (0, b'\r\n{"changed": false, "stat": {"exists": false}}\r\n', b'Shared connection to 192.168.64.4 closed.\r\n')
+<192.168.64.4> PUT /Users/chudnovsky/Documents/ubuntu-mirror-snapshots/deploy/native/systemd/ubuntu-mirror.timer TO /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.066237-46990-93657152448198/.source.timer
+<192.168.64.4> SSH: EXEC sftp -b - -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 '[192.168.64.4]'
+<192.168.64.4> (0, b'sftp> put /Users/chudnovsky/Documents/ubuntu-mirror-snapshots/deploy/native/systemd/ubuntu-mirror.timer /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.066237-46990-93657152448198/.source.timer\n', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'chmod u+rwx /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.066237-46990-93657152448198/ /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.066237-46990-93657152448198/.source.timer'"'"''
+<192.168.64.4> (0, b'', b'')
+Using module file /opt/homebrew/Cellar/ansible/14.0.0/libexec/lib/python3.14/site-packages/ansible/modules/copy.py
+<192.168.64.4> PUT /Users/chudnovsky/.ansible/tmp/ansible-local-468962isu7ean/tmpgb4b0iyp TO /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.066237-46990-93657152448198/AnsiballZ_copy.py
+<192.168.64.4> SSH: EXEC sftp -b - -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 '[192.168.64.4]'
+<192.168.64.4> (0, b'sftp> put /Users/chudnovsky/.ansible/tmp/ansible-local-468962isu7ean/tmpgb4b0iyp /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.066237-46990-93657152448198/AnsiballZ_copy.py\n', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'chmod u+rwx /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.066237-46990-93657152448198/ /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.066237-46990-93657152448198/AnsiballZ_copy.py'"'"''
+<192.168.64.4> (0, b'', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 -tt 192.168.64.4 '/bin/sh -c '"'"'sudo -H -S -n  -u root /bin/sh -c '"'"'"'"'"'"'"'"'echo BECOME-SUCCESS-fxklwmffblexcghctclocwlihkhlrakn ; /usr/bin/python3.12 /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.066237-46990-93657152448198/AnsiballZ_copy.py'"'"'"'"'"'"'"'"''"'"''
+<192.168.64.4> Escalation succeeded
+<192.168.64.4> (0, b'\r\n{"dest": "/etc/systemd/system/ubuntu-mirror.timer", "src": "/home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.066237-46990-93657152448198/.source.timer", "md5sum": "57a53de532c72758f239b719eb82debc", "checksum": "549d1b3bfdee8041992a832551a8ac4aff2c6e14", "changed": true, "uid": 0, "gid": 0, "owner": "root", "group": "root", "mode": "0644", "state": "file", "size": 329}\r\n', b'Shared connection to 192.168.64.4 closed.\r\n')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'rm -f -r /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.066237-46990-93657152448198/ > /dev/null 2>&1'"'"''
+<192.168.64.4> (0, b'', b'')
+Notification for handler reload systemd has been saved.
+changed: [192.168.64.4] => {
+    "changed": true,
+    "checksum": "549d1b3bfdee8041992a832551a8ac4aff2c6e14",
+    "dest": "/etc/systemd/system/ubuntu-mirror.timer",
+    "diff": [],
+    "gid": 0,
+    "group": "root",
+    "md5sum": "57a53de532c72758f239b719eb82debc",
+    "mode": "0644",
+    "owner": "root",
+    "size": 329,
+    "src": "/home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.066237-46990-93657152448198/.source.timer",
+    "state": "file",
+    "uid": 0
+}
+
+TASK [Install nginx site] ******************************************************
+task path: /Users/chudnovsky/Documents/ubuntu-mirror-snapshots/deploy/native/ansible/playbook.yml:76
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'echo ~ubuntu'"'"''
+<192.168.64.4> (0, b'/home/ubuntu\n', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'( umask 77 && mkdir -p "` echo /home/ubuntu/.ansible/tmp `"&& mkdir "` echo /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.350014-47011-188986976675272 `" && echo ansible-tmp-1780960546.350014-47011-188986976675272="` echo /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.350014-47011-188986976675272 `" )'"'"''
+<192.168.64.4> (0, b'ansible-tmp-1780960546.350014-47011-188986976675272=/home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.350014-47011-188986976675272\n', b'')
+Using module file /opt/homebrew/Cellar/ansible/14.0.0/libexec/lib/python3.14/site-packages/ansible/modules/stat.py
+<192.168.64.4> PUT /Users/chudnovsky/.ansible/tmp/ansible-local-468962isu7ean/tmp53n5i33p TO /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.350014-47011-188986976675272/AnsiballZ_stat.py
+<192.168.64.4> SSH: EXEC sftp -b - -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 '[192.168.64.4]'
+<192.168.64.4> (0, b'sftp> put /Users/chudnovsky/.ansible/tmp/ansible-local-468962isu7ean/tmp53n5i33p /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.350014-47011-188986976675272/AnsiballZ_stat.py\n', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'chmod u+rwx /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.350014-47011-188986976675272/ /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.350014-47011-188986976675272/AnsiballZ_stat.py'"'"''
+<192.168.64.4> (0, b'', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 -tt 192.168.64.4 '/bin/sh -c '"'"'sudo -H -S -n  -u root /bin/sh -c '"'"'"'"'"'"'"'"'echo BECOME-SUCCESS-wyfbblmhfufynpqyhwqezptstpqvuakt ; /usr/bin/python3.12 /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.350014-47011-188986976675272/AnsiballZ_stat.py'"'"'"'"'"'"'"'"''"'"''
+<192.168.64.4> Escalation succeeded
+<192.168.64.4> (0, b'\r\n{"changed": false, "stat": {"exists": false}}\r\n', b'Shared connection to 192.168.64.4 closed.\r\n')
+<192.168.64.4> PUT /Users/chudnovsky/Documents/ubuntu-mirror-snapshots/deploy/native/nginx.conf TO /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.350014-47011-188986976675272/.source
+<192.168.64.4> SSH: EXEC sftp -b - -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 '[192.168.64.4]'
+<192.168.64.4> (0, b'sftp> put /Users/chudnovsky/Documents/ubuntu-mirror-snapshots/deploy/native/nginx.conf /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.350014-47011-188986976675272/.source\n', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'chmod u+rwx /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.350014-47011-188986976675272/ /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.350014-47011-188986976675272/.source'"'"''
+<192.168.64.4> (0, b'', b'')
+Using module file /opt/homebrew/Cellar/ansible/14.0.0/libexec/lib/python3.14/site-packages/ansible/modules/copy.py
+<192.168.64.4> PUT /Users/chudnovsky/.ansible/tmp/ansible-local-468962isu7ean/tmpqqci_dot TO /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.350014-47011-188986976675272/AnsiballZ_copy.py
+<192.168.64.4> SSH: EXEC sftp -b - -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 '[192.168.64.4]'
+<192.168.64.4> (0, b'sftp> put /Users/chudnovsky/.ansible/tmp/ansible-local-468962isu7ean/tmpqqci_dot /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.350014-47011-188986976675272/AnsiballZ_copy.py\n', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'chmod u+rwx /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.350014-47011-188986976675272/ /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.350014-47011-188986976675272/AnsiballZ_copy.py'"'"''
+<192.168.64.4> (0, b'', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 -tt 192.168.64.4 '/bin/sh -c '"'"'sudo -H -S -n  -u root /bin/sh -c '"'"'"'"'"'"'"'"'echo BECOME-SUCCESS-lmdfsbdgkchceydfbojulszoseqkhcbp ; /usr/bin/python3.12 /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.350014-47011-188986976675272/AnsiballZ_copy.py'"'"'"'"'"'"'"'"''"'"''
+<192.168.64.4> Escalation succeeded
+<192.168.64.4> (0, b'\r\n{"dest": "/etc/nginx/sites-available/ubuntu-mirror", "src": "/home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.350014-47011-188986976675272/.source", "md5sum": "dbcfc2bf8dc87d4e67cd5cad48052b8f", "checksum": "abec93e358b38d5ac32f153a49d16802388951d9", "changed": true, "uid": 0, "gid": 0, "owner": "root", "group": "root", "mode": "0644", "state": "file", "size": 1407}\r\n', b'Shared connection to 192.168.64.4 closed.\r\n')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'rm -f -r /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.350014-47011-188986976675272/ > /dev/null 2>&1'"'"''
+<192.168.64.4> (0, b'', b'')
+Notification for handler reload nginx has been saved.
+changed: [192.168.64.4] => {
+    "changed": true,
+    "checksum": "abec93e358b38d5ac32f153a49d16802388951d9",
+    "dest": "/etc/nginx/sites-available/ubuntu-mirror",
+    "diff": [],
+    "gid": 0,
+    "group": "root",
+    "md5sum": "dbcfc2bf8dc87d4e67cd5cad48052b8f",
+    "mode": "0644",
+    "owner": "root",
+    "size": 1407,
+    "src": "/home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.350014-47011-188986976675272/.source",
+    "state": "file",
+    "uid": 0
+}
+
+TASK [Enable nginx site] *******************************************************
+task path: /Users/chudnovsky/Documents/ubuntu-mirror-snapshots/deploy/native/ansible/playbook.yml:83
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'echo ~ubuntu'"'"''
+<192.168.64.4> (0, b'/home/ubuntu\n', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'( umask 77 && mkdir -p "` echo /home/ubuntu/.ansible/tmp `"&& mkdir "` echo /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.633047-47026-31557197746397 `" && echo ansible-tmp-1780960546.633047-47026-31557197746397="` echo /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.633047-47026-31557197746397 `" )'"'"''
+<192.168.64.4> (0, b'ansible-tmp-1780960546.633047-47026-31557197746397=/home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.633047-47026-31557197746397\n', b'')
+Using module file /opt/homebrew/Cellar/ansible/14.0.0/libexec/lib/python3.14/site-packages/ansible/modules/file.py
+<192.168.64.4> PUT /Users/chudnovsky/.ansible/tmp/ansible-local-468962isu7ean/tmps0f36uze TO /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.633047-47026-31557197746397/AnsiballZ_file.py
+<192.168.64.4> SSH: EXEC sftp -b - -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 '[192.168.64.4]'
+<192.168.64.4> (0, b'sftp> put /Users/chudnovsky/.ansible/tmp/ansible-local-468962isu7ean/tmps0f36uze /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.633047-47026-31557197746397/AnsiballZ_file.py\n', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'chmod u+rwx /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.633047-47026-31557197746397/ /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.633047-47026-31557197746397/AnsiballZ_file.py'"'"''
+<192.168.64.4> (0, b'', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 -tt 192.168.64.4 '/bin/sh -c '"'"'sudo -H -S -n  -u root /bin/sh -c '"'"'"'"'"'"'"'"'echo BECOME-SUCCESS-gojemhvkpvsifbjjjhnxoeyutqhzcbex ; /usr/bin/python3.12 /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.633047-47026-31557197746397/AnsiballZ_file.py'"'"'"'"'"'"'"'"''"'"''
+<192.168.64.4> Escalation succeeded
+<192.168.64.4> (0, b'\r\n{"dest": "/etc/nginx/sites-enabled/ubuntu-mirror", "src": "/etc/nginx/sites-available/ubuntu-mirror", "changed": true, "uid": 0, "gid": 0, "owner": "root", "group": "root", "mode": "0777", "state": "link", "size": 40}\r\n', b'Shared connection to 192.168.64.4 closed.\r\n')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'rm -f -r /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.633047-47026-31557197746397/ > /dev/null 2>&1'"'"''
+<192.168.64.4> (0, b'', b'')
+Notification for handler reload nginx has been saved.
+changed: [192.168.64.4] => {
+    "changed": true,
+    "dest": "/etc/nginx/sites-enabled/ubuntu-mirror",
+    "gid": 0,
+    "group": "root",
+    "mode": "0777",
+    "owner": "root",
+    "size": 40,
+    "src": "/etc/nginx/sites-available/ubuntu-mirror",
+    "state": "link",
+    "uid": 0
+}
+
+TASK [Disable default nginx site] **********************************************
+task path: /Users/chudnovsky/Documents/ubuntu-mirror-snapshots/deploy/native/ansible/playbook.yml:90
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'echo ~ubuntu'"'"''
+<192.168.64.4> (0, b'/home/ubuntu\n', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'( umask 77 && mkdir -p "` echo /home/ubuntu/.ansible/tmp `"&& mkdir "` echo /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.7857668-47034-126722979899214 `" && echo ansible-tmp-1780960546.7857668-47034-126722979899214="` echo /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.7857668-47034-126722979899214 `" )'"'"''
+<192.168.64.4> (0, b'ansible-tmp-1780960546.7857668-47034-126722979899214=/home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.7857668-47034-126722979899214\n', b'')
+Using module file /opt/homebrew/Cellar/ansible/14.0.0/libexec/lib/python3.14/site-packages/ansible/modules/file.py
+<192.168.64.4> PUT /Users/chudnovsky/.ansible/tmp/ansible-local-468962isu7ean/tmptiwl1hh1 TO /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.7857668-47034-126722979899214/AnsiballZ_file.py
+<192.168.64.4> SSH: EXEC sftp -b - -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 '[192.168.64.4]'
+<192.168.64.4> (0, b'sftp> put /Users/chudnovsky/.ansible/tmp/ansible-local-468962isu7ean/tmptiwl1hh1 /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.7857668-47034-126722979899214/AnsiballZ_file.py\n', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'chmod u+rwx /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.7857668-47034-126722979899214/ /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.7857668-47034-126722979899214/AnsiballZ_file.py'"'"''
+<192.168.64.4> (0, b'', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 -tt 192.168.64.4 '/bin/sh -c '"'"'sudo -H -S -n  -u root /bin/sh -c '"'"'"'"'"'"'"'"'echo BECOME-SUCCESS-rkzzxplreiotmlaygajnbxmwuwwagkkx ; /usr/bin/python3.12 /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.7857668-47034-126722979899214/AnsiballZ_file.py'"'"'"'"'"'"'"'"''"'"''
+<192.168.64.4> Escalation succeeded
+<192.168.64.4> (0, b'\r\n{"path": "/etc/nginx/sites-enabled/default", "changed": true, "state": "absent"}\r\n', b'Shared connection to 192.168.64.4 closed.\r\n')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'rm -f -r /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.7857668-47034-126722979899214/ > /dev/null 2>&1'"'"''
+<192.168.64.4> (0, b'', b'')
+Notification for handler reload nginx has been saved.
+changed: [192.168.64.4] => {
+    "changed": true,
+    "path": "/etc/nginx/sites-enabled/default",
+    "state": "absent"
+}
+
+TASK [Enable and start the mirror timer] ***************************************
+task path: /Users/chudnovsky/Documents/ubuntu-mirror-snapshots/deploy/native/ansible/playbook.yml:96
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'echo ~ubuntu'"'"''
+<192.168.64.4> (0, b'/home/ubuntu\n', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'( umask 77 && mkdir -p "` echo /home/ubuntu/.ansible/tmp `"&& mkdir "` echo /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.938947-47042-213658171153508 `" && echo ansible-tmp-1780960546.938947-47042-213658171153508="` echo /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.938947-47042-213658171153508 `" )'"'"''
+<192.168.64.4> (0, b'ansible-tmp-1780960546.938947-47042-213658171153508=/home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.938947-47042-213658171153508\n', b'')
+Using module file /opt/homebrew/Cellar/ansible/14.0.0/libexec/lib/python3.14/site-packages/ansible/modules/systemd.py
+<192.168.64.4> PUT /Users/chudnovsky/.ansible/tmp/ansible-local-468962isu7ean/tmpnz48qcnx TO /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.938947-47042-213658171153508/AnsiballZ_systemd.py
+<192.168.64.4> SSH: EXEC sftp -b - -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 '[192.168.64.4]'
+<192.168.64.4> (0, b'sftp> put /Users/chudnovsky/.ansible/tmp/ansible-local-468962isu7ean/tmpnz48qcnx /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.938947-47042-213658171153508/AnsiballZ_systemd.py\n', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'chmod u+rwx /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.938947-47042-213658171153508/ /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.938947-47042-213658171153508/AnsiballZ_systemd.py'"'"''
+<192.168.64.4> (0, b'', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 -tt 192.168.64.4 '/bin/sh -c '"'"'sudo -H -S -n  -u root /bin/sh -c '"'"'"'"'"'"'"'"'echo BECOME-SUCCESS-qywifbydjmcwamaeupprvatsaggrevhx ; /usr/bin/python3.12 /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.938947-47042-213658171153508/AnsiballZ_systemd.py'"'"'"'"'"'"'"'"''"'"''
+<192.168.64.4> Escalation succeeded
+<192.168.64.4> (0, b'\r\n{"name": "ubuntu-mirror.timer", "changed": true, "status": {"Unit": "ubuntu-mirror.service", "TimersMonotonic": "{ OnBootUSec=5min ; next_elapse=0 }", "OnClockChange": "no", "OnTimezoneChange": "no", "NextElapseUSecMonotonic": "infinity", "LastTriggerUSecMonotonic": "0", "Result": "success", "AccuracyUSec": "1min", "RandomizedDelayUSec": "10min", "FixedRandomDelay": "no", "Persistent": "yes", "WakeSystem": "no", "RemainAfterElapse": "yes", "Id": "ubuntu-mirror.timer", "Names": "ubuntu-mirror.timer", "Requires": "-.mount ubuntu-mirror.service sysinit.target", "Conflicts": "shutdown.target", "Before": "timers.target ubuntu-mirror.service shutdown.target", "After": "-.mount sysinit.target", "Triggers": "ubuntu-mirror.service", "RequiresMountsFor": "/var/lib/systemd/timers", "Description": "Run the Ubuntu mirror sync every 6 hours", "LoadState": "loaded", "ActiveState": "inactive", "FreezerState": "running", "SubState": "dead", "FragmentPath": "/etc/systemd/system/ubuntu-mirror.timer", "UnitFileState": "disabled", "UnitFilePreset": "enabled", "StateChangeTimestampMonotonic": "0", "InactiveExitTimestampMonotonic": "0", "ActiveEnterTimestampMonotonic": "0", "ActiveExitTimestampMonotonic": "0", "InactiveEnterTimestampMonotonic": "0", "CanStart": "yes", "CanStop": "yes", "CanReload": "no", "CanIsolate": "no", "CanClean": "state", "CanFreeze": "no", "StopWhenUnneeded": "no", "RefuseManualStart": "no", "RefuseManualStop": "no", "AllowIsolate": "no", "DefaultDependencies": "yes", "SurviveFinalKillSignal": "no", "OnSuccessJobMode": "fail", "OnFailureJobMode": "replace", "IgnoreOnIsolate": "no", "NeedDaemonReload": "no", "JobTimeoutUSec": "infinity", "JobRunningTimeoutUSec": "infinity", "JobTimeoutAction": "none", "ConditionResult": "no", "AssertResult": "no", "ConditionTimestampMonotonic": "0", "AssertTimestampMonotonic": "0", "Transient": "no", "Perpetual": "no", "StartLimitIntervalUSec": "10s", "StartLimitBurst": "5", "StartLimitAction": "none", "FailureAction": "none", "SuccessAction": "none", "CollectMode": "inactive"}, "enabled": true, "state": "started"}\r\n', b'Shared connection to 192.168.64.4 closed.\r\n')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'rm -f -r /home/ubuntu/.ansible/tmp/ansible-tmp-1780960546.938947-47042-213658171153508/ > /dev/null 2>&1'"'"''
+<192.168.64.4> (0, b'', b'')
+changed: [192.168.64.4] => {
+    "changed": true,
+    "enabled": true,
+    "name": "ubuntu-mirror.timer",
+    "state": "started",
+    "status": {
+        "AccuracyUSec": "1min",
+        "ActiveEnterTimestampMonotonic": "0",
+        "ActiveExitTimestampMonotonic": "0",
+        "ActiveState": "inactive",
+        "After": "-.mount sysinit.target",
+        "AllowIsolate": "no",
+        "AssertResult": "no",
+        "AssertTimestampMonotonic": "0",
+        "Before": "timers.target ubuntu-mirror.service shutdown.target",
+        "CanClean": "state",
+        "CanFreeze": "no",
+        "CanIsolate": "no",
+        "CanReload": "no",
+        "CanStart": "yes",
+        "CanStop": "yes",
+        "CollectMode": "inactive",
+        "ConditionResult": "no",
+        "ConditionTimestampMonotonic": "0",
+        "Conflicts": "shutdown.target",
+        "DefaultDependencies": "yes",
+        "Description": "Run the Ubuntu mirror sync every 6 hours",
+        "FailureAction": "none",
+        "FixedRandomDelay": "no",
+        "FragmentPath": "/etc/systemd/system/ubuntu-mirror.timer",
+        "FreezerState": "running",
+        "Id": "ubuntu-mirror.timer",
+        "IgnoreOnIsolate": "no",
+        "InactiveEnterTimestampMonotonic": "0",
+        "InactiveExitTimestampMonotonic": "0",
+        "JobRunningTimeoutUSec": "infinity",
+        "JobTimeoutAction": "none",
+        "JobTimeoutUSec": "infinity",
+        "LastTriggerUSecMonotonic": "0",
+        "LoadState": "loaded",
+        "Names": "ubuntu-mirror.timer",
+        "NeedDaemonReload": "no",
+        "NextElapseUSecMonotonic": "infinity",
+        "OnClockChange": "no",
+        "OnFailureJobMode": "replace",
+        "OnSuccessJobMode": "fail",
+        "OnTimezoneChange": "no",
+        "Perpetual": "no",
+        "Persistent": "yes",
+        "RandomizedDelayUSec": "10min",
+        "RefuseManualStart": "no",
+        "RefuseManualStop": "no",
+        "RemainAfterElapse": "yes",
+        "Requires": "-.mount ubuntu-mirror.service sysinit.target",
+        "RequiresMountsFor": "/var/lib/systemd/timers",
+        "Result": "success",
+        "StartLimitAction": "none",
+        "StartLimitBurst": "5",
+        "StartLimitIntervalUSec": "10s",
+        "StateChangeTimestampMonotonic": "0",
+        "StopWhenUnneeded": "no",
+        "SubState": "dead",
+        "SuccessAction": "none",
+        "SurviveFinalKillSignal": "no",
+        "TimersMonotonic": "{ OnBootUSec=5min ; next_elapse=0 }",
+        "Transient": "no",
+        "Triggers": "ubuntu-mirror.service",
+        "Unit": "ubuntu-mirror.service",
+        "UnitFilePreset": "enabled",
+        "UnitFileState": "disabled",
+        "WakeSystem": "no"
+    }
+}
+NOTIFIED HANDLER reload systemd for 192.168.64.4
+NOTIFIED HANDLER reload nginx for 192.168.64.4
+
+RUNNING HANDLER [reload systemd] ***********************************************
+task path: /Users/chudnovsky/Documents/ubuntu-mirror-snapshots/deploy/native/ansible/playbook.yml:104
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'echo ~ubuntu'"'"''
+<192.168.64.4> (0, b'/home/ubuntu\n', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'( umask 77 && mkdir -p "` echo /home/ubuntu/.ansible/tmp `"&& mkdir "` echo /home/ubuntu/.ansible/tmp/ansible-tmp-1780960547.524522-47050-144972203718372 `" && echo ansible-tmp-1780960547.524522-47050-144972203718372="` echo /home/ubuntu/.ansible/tmp/ansible-tmp-1780960547.524522-47050-144972203718372 `" )'"'"''
+<192.168.64.4> (0, b'ansible-tmp-1780960547.524522-47050-144972203718372=/home/ubuntu/.ansible/tmp/ansible-tmp-1780960547.524522-47050-144972203718372\n', b'')
+Using module file /opt/homebrew/Cellar/ansible/14.0.0/libexec/lib/python3.14/site-packages/ansible/modules/systemd.py
+<192.168.64.4> PUT /Users/chudnovsky/.ansible/tmp/ansible-local-468962isu7ean/tmp1h3rnron TO /home/ubuntu/.ansible/tmp/ansible-tmp-1780960547.524522-47050-144972203718372/AnsiballZ_systemd.py
+<192.168.64.4> SSH: EXEC sftp -b - -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 '[192.168.64.4]'
+<192.168.64.4> (0, b'sftp> put /Users/chudnovsky/.ansible/tmp/ansible-local-468962isu7ean/tmp1h3rnron /home/ubuntu/.ansible/tmp/ansible-tmp-1780960547.524522-47050-144972203718372/AnsiballZ_systemd.py\n', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'chmod u+rwx /home/ubuntu/.ansible/tmp/ansible-tmp-1780960547.524522-47050-144972203718372/ /home/ubuntu/.ansible/tmp/ansible-tmp-1780960547.524522-47050-144972203718372/AnsiballZ_systemd.py'"'"''
+<192.168.64.4> (0, b'', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 -tt 192.168.64.4 '/bin/sh -c '"'"'sudo -H -S -n  -u root /bin/sh -c '"'"'"'"'"'"'"'"'echo BECOME-SUCCESS-xoqzzgthnklickqbvvqxerceyaupnpcd ; /usr/bin/python3.12 /home/ubuntu/.ansible/tmp/ansible-tmp-1780960547.524522-47050-144972203718372/AnsiballZ_systemd.py'"'"'"'"'"'"'"'"''"'"''
+<192.168.64.4> Escalation succeeded
+<192.168.64.4> (0, b'\r\n{"name": null, "changed": false, "status": {}}\r\n', b'Shared connection to 192.168.64.4 closed.\r\n')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'rm -f -r /home/ubuntu/.ansible/tmp/ansible-tmp-1780960547.524522-47050-144972203718372/ > /dev/null 2>&1'"'"''
+<192.168.64.4> (0, b'', b'')
+ok: [192.168.64.4] => {
+    "changed": false,
+    "name": null,
+    "status": {}
+}
+
+RUNNING HANDLER [reload nginx] *************************************************
+task path: /Users/chudnovsky/Documents/ubuntu-mirror-snapshots/deploy/native/ansible/playbook.yml:108
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'echo ~ubuntu'"'"''
+<192.168.64.4> (0, b'/home/ubuntu\n', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'( umask 77 && mkdir -p "` echo /home/ubuntu/.ansible/tmp `"&& mkdir "` echo /home/ubuntu/.ansible/tmp/ansible-tmp-1780960547.853659-47058-202473490894117 `" && echo ansible-tmp-1780960547.853659-47058-202473490894117="` echo /home/ubuntu/.ansible/tmp/ansible-tmp-1780960547.853659-47058-202473490894117 `" )'"'"''
+<192.168.64.4> (0, b'ansible-tmp-1780960547.853659-47058-202473490894117=/home/ubuntu/.ansible/tmp/ansible-tmp-1780960547.853659-47058-202473490894117\n', b'')
+Using module file /opt/homebrew/Cellar/ansible/14.0.0/libexec/lib/python3.14/site-packages/ansible/modules/systemd.py
+<192.168.64.4> PUT /Users/chudnovsky/.ansible/tmp/ansible-local-468962isu7ean/tmpblhwjeko TO /home/ubuntu/.ansible/tmp/ansible-tmp-1780960547.853659-47058-202473490894117/AnsiballZ_systemd.py
+<192.168.64.4> SSH: EXEC sftp -b - -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 '[192.168.64.4]'
+<192.168.64.4> (0, b'sftp> put /Users/chudnovsky/.ansible/tmp/ansible-local-468962isu7ean/tmpblhwjeko /home/ubuntu/.ansible/tmp/ansible-tmp-1780960547.853659-47058-202473490894117/AnsiballZ_systemd.py\n', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'chmod u+rwx /home/ubuntu/.ansible/tmp/ansible-tmp-1780960547.853659-47058-202473490894117/ /home/ubuntu/.ansible/tmp/ansible-tmp-1780960547.853659-47058-202473490894117/AnsiballZ_systemd.py'"'"''
+<192.168.64.4> (0, b'', b'')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 -tt 192.168.64.4 '/bin/sh -c '"'"'sudo -H -S -n  -u root /bin/sh -c '"'"'"'"'"'"'"'"'echo BECOME-SUCCESS-kukfwmzyugysucpzneglsuqscginqelc ; /usr/bin/python3.12 /home/ubuntu/.ansible/tmp/ansible-tmp-1780960547.853659-47058-202473490894117/AnsiballZ_systemd.py'"'"'"'"'"'"'"'"''"'"''
+<192.168.64.4> Escalation succeeded
+<192.168.64.4> (0, b'\r\n{"name": "nginx", "changed": true, "status": {"Type": "forking", "ExitType": "main", "Restart": "no", "RestartMode": "normal", "PIDFile": "/run/nginx.pid", "NotifyAccess": "none", "RestartUSec": "100ms", "RestartSteps": "0", "RestartMaxDelayUSec": "infinity", "RestartUSecNext": "100ms", "TimeoutStartUSec": "1min 30s", "TimeoutStopUSec": "5s", "TimeoutAbortUSec": "5s", "TimeoutStartFailureMode": "terminate", "TimeoutStopFailureMode": "terminate", "RuntimeMaxUSec": "infinity", "RuntimeRandomizedExtraUSec": "0", "WatchdogUSec": "0", "WatchdogTimestampMonotonic": "0", "RootDirectoryStartOnly": "no", "RemainAfterExit": "no", "GuessMainPID": "yes", "MainPID": "1924", "ControlPID": "0", "FileDescriptorStoreMax": "0", "NFileDescriptorStore": "0", "FileDescriptorStorePreserve": "restart", "StatusErrno": "0", "Result": "success", "ReloadResult": "success", "CleanResult": "success", "UID": "[not set]", "GID": "[not set]", "NRestarts": "0", "OOMPolicy": "stop", "ReloadSignal": "1", "ExecMainStartTimestamp": "Tue 2026-06-09 02:14:48 MSK", "ExecMainStartTimestampMonotonic": "176559367", "ExecMainExitTimestampMonotonic": "0", "ExecMainPID": "1924", "ExecMainCode": "0", "ExecMainStatus": "0", "ExecStartPre": "{ path=/usr/sbin/nginx ; argv[]=/usr/sbin/nginx -t -q -g daemon on; master_process on; ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }", "ExecStartPreEx": "{ path=/usr/sbin/nginx ; argv[]=/usr/sbin/nginx -t -q -g daemon on; master_process on; ; flags= ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }", "ExecStart": "{ path=/usr/sbin/nginx ; argv[]=/usr/sbin/nginx -g daemon on; master_process on; ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }", "ExecStartEx": "{ path=/usr/sbin/nginx ; argv[]=/usr/sbin/nginx -g daemon on; master_process on; ; flags= ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }", "ExecReload": "{ path=/usr/sbin/nginx ; argv[]=/usr/sbin/nginx -g daemon on; master_process on; -s reload ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }", "ExecReloadEx": "{ path=/usr/sbin/nginx ; argv[]=/usr/sbin/nginx -g daemon on; master_process on; -s reload ; flags= ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }", "ExecStop": "{ path=/sbin/start-stop-daemon ; argv[]=/sbin/start-stop-daemon --quiet --stop --retry QUIT/5 --pidfile /run/nginx.pid ; ignore_errors=yes ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }", "ExecStopEx": "{ path=/sbin/start-stop-daemon ; argv[]=/sbin/start-stop-daemon --quiet --stop --retry QUIT/5 --pidfile /run/nginx.pid ; flags=ignore-failure ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }", "Slice": "system.slice", "ControlGroup": "/system.slice/nginx.service", "ControlGroupId": "4540", "MemoryCurrent": "2465792", "MemoryPeak": "5410816", "MemorySwapCurrent": "0", "MemorySwapPeak": "0", "MemoryZSwapCurrent": "0", "MemoryAvailable": "1763930112", "CPUUsageNSec": "8203000", "TasksCurrent": "3", "IPIngressBytes": "[no data]", "IPIngressPackets": "[no data]", "IPEgressBytes": "[no data]", "IPEgressPackets": "[no data]", "IOReadBytes": "[not set]", "IOReadOperations": "[not set]", "IOWriteBytes": "[not set]", "IOWriteOperations": "[not set]", "Delegate": "no", "CPUAccounting": "yes", "CPUWeight": "[not set]", "StartupCPUWeight": "[not set]", "CPUShares": "[not set]", "StartupCPUShares": "[not set]", "CPUQuotaPerSecUSec": "infinity", "CPUQuotaPeriodUSec": "infinity", "IOAccounting": "no", "IOWeight": "[not set]", "StartupIOWeight": "[not set]", "BlockIOAccounting": "no", "BlockIOWeight": "[not set]", "StartupBlockIOWeight": "[not set]", "MemoryAccounting": "yes", "DefaultMemoryLow": "0", "DefaultStartupMemoryLow": "0", "DefaultMemoryMin": "0", "MemoryMin": "0", "MemoryLow": "0", "StartupMemoryLow": "0", "MemoryHigh": "infinity", "StartupMemoryHigh": "infinity", "MemoryMax": "infinity", "StartupMemoryMax": "infinity", "MemorySwapMax": "infinity", "StartupMemorySwapMax": "infinity", "MemoryZSwapMax": "infinity", "StartupMemoryZSwapMax": "infinity", "MemoryLimit": "infinity", "DevicePolicy": "auto", "TasksAccounting": "yes", "TasksMax": "2260", "IPAccounting": "no", "ManagedOOMSwap": "auto", "ManagedOOMMemoryPressure": "auto", "ManagedOOMMemoryPressureLimit": "0", "ManagedOOMPreference": "none", "MemoryPressureWatch": "auto", "MemoryPressureThresholdUSec": "200ms", "CoredumpReceive": "no", "UMask": "0022", "LimitCPU": "infinity", "LimitCPUSoft": "infinity", "LimitFSIZE": "infinity", "LimitFSIZESoft": "infinity", "LimitDATA": "infinity", "LimitDATASoft": "infinity", "LimitSTACK": "infinity", "LimitSTACKSoft": "8388608", "LimitCORE": "infinity", "LimitCORESoft": "0", "LimitRSS": "infinity", "LimitRSSSoft": "infinity", "LimitNOFILE": "524288", "LimitNOFILESoft": "1024", "LimitAS": "infinity", "LimitASSoft": "infinity", "LimitNPROC": "7533", "LimitNPROCSoft": "7533", "LimitMEMLOCK": "8388608", "LimitMEMLOCKSoft": "8388608", "LimitLOCKS": "infinity", "LimitLOCKSSoft": "infinity", "LimitSIGPENDING": "7533", "LimitSIGPENDINGSoft": "7533", "LimitMSGQUEUE": "819200", "LimitMSGQUEUESoft": "819200", "LimitNICE": "0", "LimitNICESoft": "0", "LimitRTPRIO": "0", "LimitRTPRIOSoft": "0", "LimitRTTIME": "infinity", "LimitRTTIMESoft": "infinity", "RootEphemeral": "no", "OOMScoreAdjust": "0", "CoredumpFilter": "0x33", "Nice": "0", "IOSchedulingClass": "2", "IOSchedulingPriority": "4", "CPUSchedulingPolicy": "0", "CPUSchedulingPriority": "0", "CPUAffinityFromNUMA": "no", "NUMAPolicy": "n/a", "TimerSlackNSec": "50000", "CPUSchedulingResetOnFork": "no", "NonBlocking": "no", "StandardInput": "null", "StandardOutput": "journal", "StandardError": "inherit", "TTYReset": "no", "TTYVHangup": "no", "TTYVTDisallocate": "no", "SyslogPriority": "30", "SyslogLevelPrefix": "yes", "SyslogLevel": "6", "SyslogFacility": "3", "LogLevelMax": "-1", "LogRateLimitIntervalUSec": "0", "LogRateLimitBurst": "0", "SecureBits": "0", "CapabilityBoundingSet": "cap_chown cap_dac_override cap_dac_read_search cap_fowner cap_fsetid cap_kill cap_setgid cap_setuid cap_setpcap cap_linux_immutable cap_net_bind_service cap_net_broadcast cap_net_admin cap_net_raw cap_ipc_lock cap_ipc_owner cap_sys_module cap_sys_rawio cap_sys_chroot cap_sys_ptrace cap_sys_pacct cap_sys_admin cap_sys_boot cap_sys_nice cap_sys_resource cap_sys_time cap_sys_tty_config cap_mknod cap_lease cap_audit_write cap_audit_control cap_setfcap cap_mac_override cap_mac_admin cap_syslog cap_wake_alarm cap_block_suspend cap_audit_read cap_perfmon cap_bpf cap_checkpoint_restore", "DynamicUser": "no", "SetLoginEnvironment": "no", "RemoveIPC": "no", "PrivateTmp": "no", "PrivateDevices": "no", "ProtectClock": "no", "ProtectKernelTunables": "no", "ProtectKernelModules": "no", "ProtectKernelLogs": "no", "ProtectControlGroups": "no", "PrivateNetwork": "no", "PrivateUsers": "no", "PrivateMounts": "no", "PrivateIPC": "no", "ProtectHome": "no", "ProtectSystem": "no", "SameProcessGroup": "no", "UtmpMode": "init", "IgnoreSIGPIPE": "yes", "NoNewPrivileges": "no", "SystemCallErrorNumber": "2147483646", "LockPersonality": "no", "RuntimeDirectoryPreserve": "no", "RuntimeDirectoryMode": "0755", "StateDirectoryMode": "0755", "CacheDirectoryMode": "0755", "LogsDirectoryMode": "0755", "ConfigurationDirectoryMode": "0755", "TimeoutCleanUSec": "infinity", "MemoryDenyWriteExecute": "no", "RestrictRealtime": "no", "RestrictSUIDSGID": "no", "RestrictNamespaces": "no", "MountAPIVFS": "no", "KeyringMode": "private", "ProtectProc": "default", "ProcSubset": "all", "ProtectHostname": "no", "MemoryKSM": "no", "RootImagePolicy": "root=verity+signed+encrypted+unprotected+absent:usr=verity+signed+encrypted+unprotected+absent:home=encrypted+unprotected+absent:srv=encrypted+unprotected+absent:tmp=encrypted+unprotected+absent:var=encrypted+unprotected+absent", "MountImagePolicy": "root=verity+signed+encrypted+unprotected+absent:usr=verity+signed+encrypted+unprotected+absent:home=encrypted+unprotected+absent:srv=encrypted+unprotected+absent:tmp=encrypted+unprotected+absent:var=encrypted+unprotected+absent", "ExtensionImagePolicy": "root=verity+signed+encrypted+unprotected+absent:usr=verity+signed+encrypted+unprotected+absent:home=encrypted+unprotected+absent:srv=encrypted+unprotected+absent:tmp=encrypted+unprotected+absent:var=encrypted+unprotected+absent", "KillMode": "mixed", "KillSignal": "15", "RestartKillSignal": "15", "FinalKillSignal": "9", "SendSIGKILL": "yes", "SendSIGHUP": "no", "WatchdogSignal": "6", "Id": "nginx.service", "Names": "nginx.service", "Requires": "sysinit.target system.slice", "Wants": "network-online.target", "WantedBy": "multi-user.target", "Conflicts": "shutdown.target", "Before": "multi-user.target shutdown.target", "After": "nss-lookup.target systemd-journald.socket system.slice basic.target sysinit.target remote-fs.target network-online.target", "Documentation": "\\"man:nginx(8)\\"", "Description": "A high performance web server and a reverse proxy server", "LoadState": "loaded", "ActiveState": "active", "FreezerState": "running", "SubState": "running", "FragmentPath": "/usr/lib/systemd/system/nginx.service", "UnitFileState": "enabled", "UnitFilePreset": "enabled", "StateChangeTimestamp": "Tue 2026-06-09 02:14:47 MSK", "StateChangeTimestampMonotonic": "175492898", "InactiveExitTimestamp": "Tue 2026-06-09 02:14:47 MSK", "InactiveExitTimestampMonotonic": "175489067", "ActiveEnterTimestamp": "Tue 2026-06-09 02:14:47 MSK", "ActiveEnterTimestampMonotonic": "175492898", "ActiveExitTimestampMonotonic": "0", "InactiveEnterTimestampMonotonic": "0", "CanStart": "yes", "CanStop": "yes", "CanReload": "yes", "CanIsolate": "no", "CanFreeze": "yes", "StopWhenUnneeded": "no", "RefuseManualStart": "no", "RefuseManualStop": "no", "AllowIsolate": "no", "DefaultDependencies": "yes", "SurviveFinalKillSignal": "no", "OnSuccessJobMode": "fail", "OnFailureJobMode": "replace", "IgnoreOnIsolate": "no", "NeedDaemonReload": "no", "JobTimeoutUSec": "infinity", "JobRunningTimeoutUSec": "infinity", "JobTimeoutAction": "none", "ConditionResult": "yes", "AssertResult": "yes", "ConditionTimestamp": "Tue 2026-06-09 02:14:47 MSK", "ConditionTimestampMonotonic": "175474097", "AssertTimestamp": "Tue 2026-06-09 02:14:47 MSK", "AssertTimestampMonotonic": "175474099", "Transient": "no", "Perpetual": "no", "StartLimitIntervalUSec": "10s", "StartLimitBurst": "5", "StartLimitAction": "none", "FailureAction": "none", "SuccessAction": "none", "InvocationID": "0a0ff172f88a485fb344095539442a9e", "CollectMode": "inactive"}, "state": "started"}\r\n', b'Shared connection to 192.168.64.4 closed.\r\n')
+<192.168.64.4> ESTABLISH SSH CONNECTION FOR USER: ubuntu
+<192.168.64.4> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o 'IdentityFile="/Users/chudnovsky/.ssh/id_ed25519"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o 'User="ubuntu"' -o ConnectTimeout=10 -o 'ControlPath="/Users/chudnovsky/.ansible/cp/c29bfc0494"' -o NumberOfPasswordPrompts=1 192.168.64.4 '/bin/sh -c '"'"'rm -f -r /home/ubuntu/.ansible/tmp/ansible-tmp-1780960547.853659-47058-202473490894117/ > /dev/null 2>&1'"'"''
+<192.168.64.4> (0, b'', b'')
+changed: [192.168.64.4] => {
+    "changed": true,
+    "name": "nginx",
+    "state": "started",
+    "status": {
+        "ActiveEnterTimestamp": "Tue 2026-06-09 02:14:47 MSK",
+        "ActiveEnterTimestampMonotonic": "175492898",
+        "ActiveExitTimestampMonotonic": "0",
+        "ActiveState": "active",
+        "After": "nss-lookup.target systemd-journald.socket system.slice basic.target sysinit.target remote-fs.target network-online.target",
+        "AllowIsolate": "no",
+        "AssertResult": "yes",
+        "AssertTimestamp": "Tue 2026-06-09 02:14:47 MSK",
+        "AssertTimestampMonotonic": "175474099",
+        "Before": "multi-user.target shutdown.target",
+        "BlockIOAccounting": "no",
+        "BlockIOWeight": "[not set]",
+        "CPUAccounting": "yes",
+        "CPUAffinityFromNUMA": "no",
+        "CPUQuotaPerSecUSec": "infinity",
+        "CPUQuotaPeriodUSec": "infinity",
+        "CPUSchedulingPolicy": "0",
+        "CPUSchedulingPriority": "0",
+        "CPUSchedulingResetOnFork": "no",
+        "CPUShares": "[not set]",
+        "CPUUsageNSec": "8203000",
+        "CPUWeight": "[not set]",
+        "CacheDirectoryMode": "0755",
+        "CanFreeze": "yes",
+        "CanIsolate": "no",
+        "CanReload": "yes",
+        "CanStart": "yes",
+        "CanStop": "yes",
+        "CapabilityBoundingSet": "cap_chown cap_dac_override cap_dac_read_search cap_fowner cap_fsetid cap_kill cap_setgid cap_setuid cap_setpcap cap_linux_immutable cap_net_bind_service cap_net_broadcast cap_net_admin cap_net_raw cap_ipc_lock cap_ipc_owner cap_sys_module cap_sys_rawio cap_sys_chroot cap_sys_ptrace cap_sys_pacct cap_sys_admin cap_sys_boot cap_sys_nice cap_sys_resource cap_sys_time cap_sys_tty_config cap_mknod cap_lease cap_audit_write cap_audit_control cap_setfcap cap_mac_override cap_mac_admin cap_syslog cap_wake_alarm cap_block_suspend cap_audit_read cap_perfmon cap_bpf cap_checkpoint_restore",
+        "CleanResult": "success",
+        "CollectMode": "inactive",
+        "ConditionResult": "yes",
+        "ConditionTimestamp": "Tue 2026-06-09 02:14:47 MSK",
+        "ConditionTimestampMonotonic": "175474097",
+        "ConfigurationDirectoryMode": "0755",
+        "Conflicts": "shutdown.target",
+        "ControlGroup": "/system.slice/nginx.service",
+        "ControlGroupId": "4540",
+        "ControlPID": "0",
+        "CoredumpFilter": "0x33",
+        "CoredumpReceive": "no",
+        "DefaultDependencies": "yes",
+        "DefaultMemoryLow": "0",
+        "DefaultMemoryMin": "0",
+        "DefaultStartupMemoryLow": "0",
+        "Delegate": "no",
+        "Description": "A high performance web server and a reverse proxy server",
+        "DevicePolicy": "auto",
+        "Documentation": "\"man:nginx(8)\"",
+        "DynamicUser": "no",
+        "ExecMainCode": "0",
+        "ExecMainExitTimestampMonotonic": "0",
+        "ExecMainPID": "1924",
+        "ExecMainStartTimestamp": "Tue 2026-06-09 02:14:48 MSK",
+        "ExecMainStartTimestampMonotonic": "176559367",
+        "ExecMainStatus": "0",
+        "ExecReload": "{ path=/usr/sbin/nginx ; argv[]=/usr/sbin/nginx -g daemon on; master_process on; -s reload ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }",
+        "ExecReloadEx": "{ path=/usr/sbin/nginx ; argv[]=/usr/sbin/nginx -g daemon on; master_process on; -s reload ; flags= ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }",
+        "ExecStart": "{ path=/usr/sbin/nginx ; argv[]=/usr/sbin/nginx -g daemon on; master_process on; ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }",
+        "ExecStartEx": "{ path=/usr/sbin/nginx ; argv[]=/usr/sbin/nginx -g daemon on; master_process on; ; flags= ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }",
+        "ExecStartPre": "{ path=/usr/sbin/nginx ; argv[]=/usr/sbin/nginx -t -q -g daemon on; master_process on; ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }",
+        "ExecStartPreEx": "{ path=/usr/sbin/nginx ; argv[]=/usr/sbin/nginx -t -q -g daemon on; master_process on; ; flags= ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }",
+        "ExecStop": "{ path=/sbin/start-stop-daemon ; argv[]=/sbin/start-stop-daemon --quiet --stop --retry QUIT/5 --pidfile /run/nginx.pid ; ignore_errors=yes ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }",
+        "ExecStopEx": "{ path=/sbin/start-stop-daemon ; argv[]=/sbin/start-stop-daemon --quiet --stop --retry QUIT/5 --pidfile /run/nginx.pid ; flags=ignore-failure ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }",
+        "ExitType": "main",
+        "ExtensionImagePolicy": "root=verity+signed+encrypted+unprotected+absent:usr=verity+signed+encrypted+unprotected+absent:home=encrypted+unprotected+absent:srv=encrypted+unprotected+absent:tmp=encrypted+unprotected+absent:var=encrypted+unprotected+absent",
+        "FailureAction": "none",
+        "FileDescriptorStoreMax": "0",
+        "FileDescriptorStorePreserve": "restart",
+        "FinalKillSignal": "9",
+        "FragmentPath": "/usr/lib/systemd/system/nginx.service",
+        "FreezerState": "running",
+        "GID": "[not set]",
+        "GuessMainPID": "yes",
+        "IOAccounting": "no",
+        "IOReadBytes": "[not set]",
+        "IOReadOperations": "[not set]",
+        "IOSchedulingClass": "2",
+        "IOSchedulingPriority": "4",
+        "IOWeight": "[not set]",
+        "IOWriteBytes": "[not set]",
+        "IOWriteOperations": "[not set]",
+        "IPAccounting": "no",
+        "IPEgressBytes": "[no data]",
+        "IPEgressPackets": "[no data]",
+        "IPIngressBytes": "[no data]",
+        "IPIngressPackets": "[no data]",
+        "Id": "nginx.service",
+        "IgnoreOnIsolate": "no",
+        "IgnoreSIGPIPE": "yes",
+        "InactiveEnterTimestampMonotonic": "0",
+        "InactiveExitTimestamp": "Tue 2026-06-09 02:14:47 MSK",
+        "InactiveExitTimestampMonotonic": "175489067",
+        "InvocationID": "0a0ff172f88a485fb344095539442a9e",
+        "JobRunningTimeoutUSec": "infinity",
+        "JobTimeoutAction": "none",
+        "JobTimeoutUSec": "infinity",
+        "KeyringMode": "private",
+        "KillMode": "mixed",
+        "KillSignal": "15",
+        "LimitAS": "infinity",
+        "LimitASSoft": "infinity",
+        "LimitCORE": "infinity",
+        "LimitCORESoft": "0",
+        "LimitCPU": "infinity",
+        "LimitCPUSoft": "infinity",
+        "LimitDATA": "infinity",
+        "LimitDATASoft": "infinity",
+        "LimitFSIZE": "infinity",
+        "LimitFSIZESoft": "infinity",
+        "LimitLOCKS": "infinity",
+        "LimitLOCKSSoft": "infinity",
+        "LimitMEMLOCK": "8388608",
+        "LimitMEMLOCKSoft": "8388608",
+        "LimitMSGQUEUE": "819200",
+        "LimitMSGQUEUESoft": "819200",
+        "LimitNICE": "0",
+        "LimitNICESoft": "0",
+        "LimitNOFILE": "524288",
+        "LimitNOFILESoft": "1024",
+        "LimitNPROC": "7533",
+        "LimitNPROCSoft": "7533",
+        "LimitRSS": "infinity",
+        "LimitRSSSoft": "infinity",
+        "LimitRTPRIO": "0",
+        "LimitRTPRIOSoft": "0",
+        "LimitRTTIME": "infinity",
+        "LimitRTTIMESoft": "infinity",
+        "LimitSIGPENDING": "7533",
+        "LimitSIGPENDINGSoft": "7533",
+        "LimitSTACK": "infinity",
+        "LimitSTACKSoft": "8388608",
+        "LoadState": "loaded",
+        "LockPersonality": "no",
+        "LogLevelMax": "-1",
+        "LogRateLimitBurst": "0",
+        "LogRateLimitIntervalUSec": "0",
+        "LogsDirectoryMode": "0755",
+        "MainPID": "1924",
+        "ManagedOOMMemoryPressure": "auto",
+        "ManagedOOMMemoryPressureLimit": "0",
+        "ManagedOOMPreference": "none",
+        "ManagedOOMSwap": "auto",
+        "MemoryAccounting": "yes",
+        "MemoryAvailable": "1763930112",
+        "MemoryCurrent": "2465792",
+        "MemoryDenyWriteExecute": "no",
+        "MemoryHigh": "infinity",
+        "MemoryKSM": "no",
+        "MemoryLimit": "infinity",
+        "MemoryLow": "0",
+        "MemoryMax": "infinity",
+        "MemoryMin": "0",
+        "MemoryPeak": "5410816",
+        "MemoryPressureThresholdUSec": "200ms",
+        "MemoryPressureWatch": "auto",
+        "MemorySwapCurrent": "0",
+        "MemorySwapMax": "infinity",
+        "MemorySwapPeak": "0",
+        "MemoryZSwapCurrent": "0",
+        "MemoryZSwapMax": "infinity",
+        "MountAPIVFS": "no",
+        "MountImagePolicy": "root=verity+signed+encrypted+unprotected+absent:usr=verity+signed+encrypted+unprotected+absent:home=encrypted+unprotected+absent:srv=encrypted+unprotected+absent:tmp=encrypted+unprotected+absent:var=encrypted+unprotected+absent",
+        "NFileDescriptorStore": "0",
+        "NRestarts": "0",
+        "NUMAPolicy": "n/a",
+        "Names": "nginx.service",
+        "NeedDaemonReload": "no",
+        "Nice": "0",
+        "NoNewPrivileges": "no",
+        "NonBlocking": "no",
+        "NotifyAccess": "none",
+        "OOMPolicy": "stop",
+        "OOMScoreAdjust": "0",
+        "OnFailureJobMode": "replace",
+        "OnSuccessJobMode": "fail",
+        "PIDFile": "/run/nginx.pid",
+        "Perpetual": "no",
+        "PrivateDevices": "no",
+        "PrivateIPC": "no",
+        "PrivateMounts": "no",
+        "PrivateNetwork": "no",
+        "PrivateTmp": "no",
+        "PrivateUsers": "no",
+        "ProcSubset": "all",
+        "ProtectClock": "no",
+        "ProtectControlGroups": "no",
+        "ProtectHome": "no",
+        "ProtectHostname": "no",
+        "ProtectKernelLogs": "no",
+        "ProtectKernelModules": "no",
+        "ProtectKernelTunables": "no",
+        "ProtectProc": "default",
+        "ProtectSystem": "no",
+        "RefuseManualStart": "no",
+        "RefuseManualStop": "no",
+        "ReloadResult": "success",
+        "ReloadSignal": "1",
+        "RemainAfterExit": "no",
+        "RemoveIPC": "no",
+        "Requires": "sysinit.target system.slice",
+        "Restart": "no",
+        "RestartKillSignal": "15",
+        "RestartMaxDelayUSec": "infinity",
+        "RestartMode": "normal",
+        "RestartSteps": "0",
+        "RestartUSec": "100ms",
+        "RestartUSecNext": "100ms",
+        "RestrictNamespaces": "no",
+        "RestrictRealtime": "no",
+        "RestrictSUIDSGID": "no",
+        "Result": "success",
+        "RootDirectoryStartOnly": "no",
+        "RootEphemeral": "no",
+        "RootImagePolicy": "root=verity+signed+encrypted+unprotected+absent:usr=verity+signed+encrypted+unprotected+absent:home=encrypted+unprotected+absent:srv=encrypted+unprotected+absent:tmp=encrypted+unprotected+absent:var=encrypted+unprotected+absent",
+        "RuntimeDirectoryMode": "0755",
+        "RuntimeDirectoryPreserve": "no",
+        "RuntimeMaxUSec": "infinity",
+        "RuntimeRandomizedExtraUSec": "0",
+        "SameProcessGroup": "no",
+        "SecureBits": "0",
+        "SendSIGHUP": "no",
+        "SendSIGKILL": "yes",
+        "SetLoginEnvironment": "no",
+        "Slice": "system.slice",
+        "StandardError": "inherit",
+        "StandardInput": "null",
+        "StandardOutput": "journal",
+        "StartLimitAction": "none",
+        "StartLimitBurst": "5",
+        "StartLimitIntervalUSec": "10s",
+        "StartupBlockIOWeight": "[not set]",
+        "StartupCPUShares": "[not set]",
+        "StartupCPUWeight": "[not set]",
+        "StartupIOWeight": "[not set]",
+        "StartupMemoryHigh": "infinity",
+        "StartupMemoryLow": "0",
+        "StartupMemoryMax": "infinity",
+        "StartupMemorySwapMax": "infinity",
+        "StartupMemoryZSwapMax": "infinity",
+        "StateChangeTimestamp": "Tue 2026-06-09 02:14:47 MSK",
+        "StateChangeTimestampMonotonic": "175492898",
+        "StateDirectoryMode": "0755",
+        "StatusErrno": "0",
+        "StopWhenUnneeded": "no",
+        "SubState": "running",
+        "SuccessAction": "none",
+        "SurviveFinalKillSignal": "no",
+        "SyslogFacility": "3",
+        "SyslogLevel": "6",
+        "SyslogLevelPrefix": "yes",
+        "SyslogPriority": "30",
+        "SystemCallErrorNumber": "2147483646",
+        "TTYReset": "no",
+        "TTYVHangup": "no",
+        "TTYVTDisallocate": "no",
+        "TasksAccounting": "yes",
+        "TasksCurrent": "3",
+        "TasksMax": "2260",
+        "TimeoutAbortUSec": "5s",
+        "TimeoutCleanUSec": "infinity",
+        "TimeoutStartFailureMode": "terminate",
+        "TimeoutStartUSec": "1min 30s",
+        "TimeoutStopFailureMode": "terminate",
+        "TimeoutStopUSec": "5s",
+        "TimerSlackNSec": "50000",
+        "Transient": "no",
+        "Type": "forking",
+        "UID": "[not set]",
+        "UMask": "0022",
+        "UnitFilePreset": "enabled",
+        "UnitFileState": "enabled",
+        "UtmpMode": "init",
+        "WantedBy": "multi-user.target",
+        "Wants": "network-online.target",
+        "WatchdogSignal": "6",
+        "WatchdogTimestampMonotonic": "0",
+        "WatchdogUSec": "0"
+    }
+}
+
+PLAY RECAP *********************************************************************
+192.168.64.4               : ok=14   changed=10   unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

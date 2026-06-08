@@ -1,0 +1,111 @@
+---
+# Deploy the Ubuntu mirror on a target host: installs packages, drops the
+# scripts under /usr/local/bin, configures nginx, and enables the systemd
+# timer.
+#
+# Usage:
+#   ansible-playbook -i inventory.ini playbook.yml -vvv
+
+- name: Deploy ubuntu-mirror-snapshots
+  hosts: mirror
+  become: true
+
+  vars:
+    mirror_root: /srv/ubuntu-mirror
+    mirror_release: noble-backports
+    mirror_arch: amd64
+    mirror_keep_days: 3
+    mirror_upstream: rsync://archive.ubuntu.com/ubuntu
+
+  tasks:
+    - name: Install runtime dependencies
+      ansible.builtin.apt:
+        name:
+          - python3
+          - rsync
+          - nginx
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Ensure mirror root exists
+      ansible.builtin.file:
+        path: "{{ mirror_root }}"
+        state: directory
+        owner: root
+        group: root
+        mode: "0755"
+
+    - name: Copy mirror.py
+      ansible.builtin.copy:
+        src: ../../src/mirror.py
+        dest: /usr/local/bin/mirror.py
+        mode: "0755"
+
+    - name: Copy rollback.py
+      ansible.builtin.copy:
+        src: ../../src/rollback.py
+        dest: /usr/local/bin/rollback.py
+        mode: "0755"
+
+    - name: Render mirror env file
+      ansible.builtin.copy:
+        dest: /etc/ubuntu-mirror.env
+        mode: "0644"
+        content: |
+          MIRROR_ROOT={{ mirror_root }}
+          MIRROR_UPSTREAM={{ mirror_upstream }}
+          MIRROR_RELEASE={{ mirror_release }}
+          MIRROR_ARCH={{ mirror_arch }}
+          MIRROR_KEEP_DAYS={{ mirror_keep_days }}
+
+    - name: Install systemd service unit
+      ansible.builtin.copy:
+        src: ../systemd/ubuntu-mirror.service
+        dest: /etc/systemd/system/ubuntu-mirror.service
+        mode: "0644"
+      notify: reload systemd
+
+    - name: Install systemd timer unit
+      ansible.builtin.copy:
+        src: ../systemd/ubuntu-mirror.timer
+        dest: /etc/systemd/system/ubuntu-mirror.timer
+        mode: "0644"
+      notify: reload systemd
+
+    - name: Install nginx site
+      ansible.builtin.copy:
+        src: ../nginx.conf
+        dest: /etc/nginx/sites-available/ubuntu-mirror
+        mode: "0644"
+      notify: reload nginx
+
+    - name: Enable nginx site
+      ansible.builtin.file:
+        src: /etc/nginx/sites-available/ubuntu-mirror
+        dest: /etc/nginx/sites-enabled/ubuntu-mirror
+        state: link
+      notify: reload nginx
+
+    - name: Disable default nginx site
+      ansible.builtin.file:
+        path: /etc/nginx/sites-enabled/default
+        state: absent
+      notify: reload nginx
+
+    - name: Enable and start the mirror timer
+      ansible.builtin.systemd:
+        name: ubuntu-mirror.timer
+        enabled: true
+        state: started
+        daemon_reload: true
+
+  handlers:
+    - name: reload systemd
+      ansible.builtin.systemd:
+        daemon_reload: true
+
+    - name: reload nginx
+      ansible.builtin.service:
+        name: nginx
+        state: reloaded

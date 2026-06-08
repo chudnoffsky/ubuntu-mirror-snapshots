@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local config that shouldn't be committed
+config/mirror.env
+deploy/native/ansible/inventory.ini
+
+# Ruff
+.ruff_cache/
+
+# Test artefacts
+/tmp/
+/mirror-test/
