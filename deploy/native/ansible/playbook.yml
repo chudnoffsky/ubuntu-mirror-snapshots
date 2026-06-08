@@ -64,34 +64,34 @@
         src: ../systemd/ubuntu-mirror.service
         dest: /etc/systemd/system/ubuntu-mirror.service
         mode: "0644"
-      notify: reload systemd
+      notify: Reload systemd
 
     - name: Install systemd timer unit
       ansible.builtin.copy:
         src: ../systemd/ubuntu-mirror.timer
         dest: /etc/systemd/system/ubuntu-mirror.timer
         mode: "0644"
-      notify: reload systemd
+      notify: Reload systemd
 
     - name: Install nginx site
       ansible.builtin.copy:
         src: ../nginx.conf
         dest: /etc/nginx/sites-available/ubuntu-mirror
         mode: "0644"
-      notify: reload nginx
+      notify: Reload nginx
 
     - name: Enable nginx site
       ansible.builtin.file:
         src: /etc/nginx/sites-available/ubuntu-mirror
         dest: /etc/nginx/sites-enabled/ubuntu-mirror
         state: link
-      notify: reload nginx
+      notify: Reload nginx
 
     - name: Disable default nginx site
       ansible.builtin.file:
         path: /etc/nginx/sites-enabled/default
         state: absent
-      notify: reload nginx
+      notify: Reload nginx
 
     - name: Enable and start the mirror timer
       ansible.builtin.systemd:
@@ -101,11 +101,11 @@
         daemon_reload: true
 
   handlers:
-    - name: reload systemd
+    - name: Reload systemd
       ansible.builtin.systemd:
         daemon_reload: true
 
-    - name: reload nginx
+    - name: Reload nginx
       ansible.builtin.service:
         name: nginx
         state: reloaded
