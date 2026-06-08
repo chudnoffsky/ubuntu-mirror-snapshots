@@ -222,6 +222,16 @@ python3 src/rollback.py --root /tmp/mirror-test
 The Python code is single-file by design (no dependencies beyond the standard
 library) so deploying it amounts to copying a file.
 
+## Security
+
+CI runs three security checks on every push:
+
+- **CodeQL** scans the Python for typical bugs and security issues
+- **gitleaks** looks for accidentally committed secrets/keys
+- **Dependabot** opens PRs when a GitHub Action dependency gets a security fix
+
+Findings land in the repo's Security tab.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
