@@ -13,7 +13,7 @@ jobs:
     name: scan for leaked secrets
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           # full history so gitleaks can diff the whole tree
           fetch-depth: 0
